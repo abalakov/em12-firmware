@@ -1,0 +1,28 @@
+{
+  "format": "e125-fw-byte-patches/1",
+  "version": "v1.0.30",
+  "feature": "UI-only: Custom LUT row in native Setup Menu",
+  "base": {
+    "file": "E125_v1.0.15_STAGE13_LOOK.BIN",
+    "sha256": "02ca95d8b6b9c694c2ed126a6b78a5d10bd7fbcf75d8ff581162580dd660a499"
+  },
+  "output": {
+    "file": "E125_v1.0.30_LUT8_H1.BIN",
+    "sha256": "3878dc8bee0283b497a2a3a2d7423798d682b04eb9c14d4d1414dbd2da669181",
+    "size": 93050944
+  },
+  "patches": [
+    {
+      "decoded_body_offset": "0x12c5da4",
+      "before": "ffffffffffffffffffffff",
+      "after": "437573746f6d204c555400",
+      "label": "Custom LUT label"
+    },
+    {
+      "decoded_body_offset": "0x122cf84",
+      "before": "04008600b0d82461ee080000",
+      "after": "01001b00c46d2e61ee080000",
+      "label": "Setup Menu: Firmware -> Custom LUT"
+    }
+  ]
+}
