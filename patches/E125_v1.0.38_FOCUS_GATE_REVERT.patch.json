@@ -1,0 +1,23 @@
+{
+  "format": "e125-fw-byte-patches/1",
+  "version": "v1.0.38",
+  "feature": "revert focus-stacking capability gate bypass to stock (cbcb -> c904)",
+  "base": {
+    "file": "E125_v1.0.37_LUT8_H1_FIX.BIN",
+    "sha256": "26f49b769609aebf0dfe64fa5878a0947f6e2a95e394b286211f6834947c19a6"
+  },
+  "output": {
+    "file": "E125_v1.0.38_FOCUS_GATE_REVERT.BIN",
+    "sha256": "8646317ac74d071c3eb84c7938efc27f29fc3f7a450e2ef5267ae29a61afadfc",
+    "size": 93050944
+  },
+  "patches": [
+    {
+      "decoded_body_offset": "0x635a2a",
+      "before": "cbcb",
+      "after": "c904",
+      "label": "focus stacking capability gate: nop nop -> bne +4 (stock)"
+    }
+  ],
+  "note": "diagnostic candidate; all LUT engine/UI changes preserved"
+}
