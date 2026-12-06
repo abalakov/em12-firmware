@@ -20,7 +20,9 @@ E-M1 II（机型码 E125，原厂 v3.7.0）固件修改与逆向工作区。
 
 ## 下载
 
-固件二进制放在 GitHub Releases 的 **v1.0.15** 附件中（本仓库不跟踪大二进制）。原厂恢复固件同样作为该 Release 的附件提供。
+固件二进制放在 GitHub Releases 的 **v1.0.15** 附件中（本仓库不跟踪打包的 BIN）。原厂恢复固件同样作为该 Release 的附件提供。
+
+**解包后的明文 body 随仓库分发**：`extracted/E125_v3.7.0_body.bin`（23 MB，原厂 block 0 去混淆后的代码/数据基准）。这是所有补丁和逆向的地址基准，可直接用于反汇编和查表。来源、SHA、重新生成方法见 [`docs/E125_固件解包说明.md`](docs/E125_固件解包说明.md)。
 
 ## 刷机
 
@@ -44,11 +46,12 @@ MENU → [拍摄菜单 1] → [画面模式 / Picture Mode]
 ## 目录结构
 
 ```
-firmware/   当前固件与原厂恢复固件（不进 git，见 Release 附件）
+firmware/   打包固件与原厂恢复固件（不进 git，见 Release 附件）
+extracted/  原厂解包明文 body（23MB，逆向地址基准）
 patches/    v1.0.15 补丁清单（base64 / hex 偏移格式）
 scripts/    构建、验证、逆向分析脚本（已改为仓库相对路径）
 upstream/   官方 E-M1X Stage13 补丁 manifest（逆向输入）
-docs/       移植报告、真机验收报告、刷机说明
+docs/       移植报告、真机验收报告、刷机说明、解包说明
 assets/     真机照片对比图
 ```
 

@@ -2,6 +2,9 @@
 firmware/*.BIN
 firmware/*.bin
 
+# 例外：原厂解包明文 body 是逆向基准，随仓库分发（23MB，< GitHub 100MB 单文件限制）
+!extracted/E125_v3.7.0_body.bin
+
 # Python 缓存
 __pycache__/
 *.pyc
