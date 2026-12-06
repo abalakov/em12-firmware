@@ -1,0 +1,23 @@
+{
+  "format": "e125-fw-byte-patches/1",
+  "profile": "E125 v1.0.31 FOCUS_PROBE_A (v1.0.15 minus profile-count bump)",
+  "diagnostic": true,
+  "base": {
+    "file": "EM12_v1.0.15.BIN",
+    "sha256": "02ca95d8b6b9c694c2ed126a6b78a5d10bd7fbcf75d8ff581162580dd660a499"
+  },
+  "output": {
+    "file": "E125_v1.0.31_FOCUS_PROBE_A.BIN",
+    "sha256": "26c406436f3d7c5b26d4860397d39b2acfb4f4346eafa5ee711c7d8c4097e06b",
+    "size": 93050944
+  },
+  "block": 0,
+  "changed_bytes": 1,
+  "patches": [
+    {
+      "offset": "0x004BC710",
+      "data": "06",
+      "note": "restore factory picture-profile count 0x06 (Stage13 set 0x0B)"
+    }
+  ]
+}
