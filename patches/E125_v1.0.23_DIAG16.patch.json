@@ -1,0 +1,41 @@
+{
+  "format": "e125-fw-byte-patches/1",
+  "version": "v1.0.23-DIAG16",
+  "feature": "throwaway positive-control locator for capture height source",
+  "base": {
+    "file": "E125_v1.0.23_XPAN_CAPTURE2.BIN",
+    "sha256": "3bb8ed974f30fc3e11c71f6a34be8b34ae17c55948eafc1841d74c904ea446db"
+  },
+  "output": {
+    "file": "E125_v1.0.23_DIAG16.BIN",
+    "sha256": "189b0b74f973224dd7a82f6e9e332e1f96399f1b74b6f5ddbe638786ab82ba1a",
+    "size": 93050944
+  },
+  "read_me": "Flash, shoot ONE 16:9 JPG (height normally 2920), read height: 2496=stride8 / 2512=u32 / 2528=jpeg_out / 2544=u16whcode / 2920=none of these / 3888=rejected-fallback",
+  "patches": [
+    {
+      "decoded_body_offset": "0xb17442",
+      "before": "680b",
+      "after": "c009",
+      "label": "stride8 16:9 height"
+    },
+    {
+      "decoded_body_offset": "0xb96258",
+      "before": "680b0000",
+      "after": "d0090000",
+      "label": "u32 16:9 height"
+    },
+    {
+      "decoded_body_offset": "0xff163a",
+      "before": "680b",
+      "after": "e009",
+      "label": "jpeg_out 16:9 height"
+    },
+    {
+      "decoded_body_offset": "0x4e9cdc",
+      "before": "680b",
+      "after": "f009",
+      "label": "u16whcode 16:9 height"
+    }
+  ]
+}
