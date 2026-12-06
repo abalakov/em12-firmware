@@ -42,6 +42,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 from extract_block0 import parse_blocks, descramble, scramble  # noqa: E402
 from apply_lut_v4 import load_ranges, check_loaded, check_no_overlap  # noqa: E402
+from calibrate_look_records import calibrated  # noqa: E402
 
 IB = 0x60021020
 CAVE = 0x12C58A4
@@ -53,14 +54,12 @@ PJ = str(ROOT / "patches" / "E125_v1.0.18_LUT8_ENGINE.patch.json")
 NEW_TABLE = 0x300
 NEW_NAMES = 0x240
 NEW_LUT = [1, 2, 3, 5, 0, 4, 6, 7]
-# two extra film records (24 signed halfwords, stride 0x3C).  Derived from the
-# Classic-Neg / Polaroid families with small deliberate deltas so the two new
-# looks are distinct without inventing a new colour pipeline.
-REC6 = (0, -60, 0, -100, -7000, -25, 4500, 25, -6000, -25, -5500, -200,
-        1200, -100, 0, -50, -6000, 25, 3500, 25, -7000, -100, 0, -150)
-REC7 = (2100, 50, 0, 0, 2100, -25, 2100, -25, 2100, 0, 3200, 0,
-        0, 25, 1100, -25, 1100, 0, 3200, -25, 3200, 0, 3200, 25)
-NEW_NAME_BYTES = b"Velvia 50\x00Kodachrome\x00"
+# records 6/7 are CALCULATED from the published film recipes, using the
+# encoding verified against all six official Stage13 records in
+# calibrate_look_records.py (hue 72/72 exact, light 65/72 exact).
+REC6 = calibrated("Velvia")
+REC7 = calibrated("Kodachrome64")
+NEW_NAME_BYTES = b"Velvia\x00Kodachrome64\x00"
 
 
 def sha256(b):

@@ -14,6 +14,7 @@ from pathlib import Path  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 from extract_block0 import parse_blocks, descramble  # noqa: E402
+from calibrate_look_records import calibrated  # noqa: E402
 
 IB = 0x60021020
 CAVE = 0x12C58A4
@@ -41,7 +42,7 @@ def static():
     ptr = struct.unpack_from("<I", d, CAVE + 0x83)[0]
     check(ptr == CAVE_VA + 0x300, f"helper table ptr = {ptr:#x}")
     names = d[CAVE + 0x240:CAVE + 0x240 + 21]
-    check(names == b"Velvia 50\x00Kodachrome\x00", f"names = {names!r}")
+    check(names == b"Velvia\x00Kodachrome64\x00\xff", f"names = {names!r}")
     tbl = d[CAVE + 0x300:CAVE + 0x300 + 0x1E0]
     # first 6 records must be byte-identical to v1.0.15's originals
     base_raw = open(ROOT / "firmware" / "E125_v1.0.15_STAGE13_LOOK.BIN", "rb").read()
@@ -51,7 +52,8 @@ def static():
           "records 0..5 byte-identical to v1.0.15")
     r6 = struct.unpack_from("<24h", tbl, 6 * 0x3C)
     r7 = struct.unpack_from("<24h", tbl, 7 * 0x3C)
-    check(any(r6) and any(r7), "records 6/7 non-zero")
+    check(r6 == calibrated("Velvia"), "record 6 = calibrated Velvia")
+    check(r7 == calibrated("Kodachrome64"), "record 7 = calibrated Kodachrome64")
     check(all(b == 0xFF for b in tbl[6 * 0x3C + 48:7 * 0x3C]) and
           all(b == 0xFF for b in tbl[7 * 0x3C + 48:8 * 0x3C]),
           "record 6/7 trailing 12B stay 0xFF")
@@ -112,7 +114,7 @@ def emulator():
         for nm, addr, size, want in (
             ("LUT", CAVE_VA + 0x8C, 8, bytes([1, 2, 3, 5, 0, 4, 6, 7])),
             ("table ptr", CAVE_VA + 0x83, 4, struct.pack("<I", CAVE_VA + 0x300)),
-            ("names", CAVE_VA + 0x240, 21, b"Velvia 50\x00Kodachrome\x00"),
+            ("names", CAVE_VA + 0x240, 21, b"Velvia\x00Kodachrome64\x00\xff"),
         ):
             r = api(base, {"op": "read", "addr": addr, "size": size}, token, timeout=60)
             live = bytes.fromhex(r.get("hex", ""))
