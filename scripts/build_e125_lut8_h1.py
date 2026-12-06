@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Build v1.0.30: put a Custom LUT row in E125's native Setup Menu (H1 equivalent).
+"""Build v1.0.32: put a Custom LUT row in E125's native Setup Menu (H1 equivalent).
 
 This is the UI-only stage requested by the user: the row lives in the same
 Setup Menu as Card Setup / Rec View / Firmware, not in the picture-mode menu.
@@ -18,8 +18,8 @@ from apply_lut_v4 import load_ranges, check_loaded, check_no_overlap  # noqa: E4
 
 IB = 0x60021020
 BASE = ROOT / "firmware/E125_v1.0.15_STAGE13_LOOK.BIN"
-OUT = ROOT / "firmware/E125_v1.0.30_LUT8_H1.BIN"
-PJ = ROOT / "patches/E125_v1.0.30_LUT8_H1.patch.json"
+OUT = ROOT / "firmware/E125_v1.0.32_LUT8_H1.BIN"
+PJ = ROOT / "patches/E125_v1.0.32_LUT8_H1.patch.json"
 
 STR_OFF = 0x12C5DA4          # sec6 cave, already used by v1.0.29 for names
 STR_VA = IB + STR_OFF
@@ -94,7 +94,7 @@ def main():
 
     OUT.write_bytes(out)
     PJ.write_text(json.dumps({
-        "format": "e125-fw-byte-patches/1", "version": "v1.0.30",
+        "format": "e125-fw-byte-patches/1", "version": "v1.0.32",
         "feature": "UI-only: Custom LUT row in native Setup Menu",
         "base": {"file": BASE.name, "sha256": sha256(raw)},
         "output": {"file": OUT.name, "sha256": sha256(bytes(out)), "size": len(out)},

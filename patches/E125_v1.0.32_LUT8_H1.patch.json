@@ -1,13 +1,13 @@
 {
   "format": "e125-fw-byte-patches/1",
-  "version": "v1.0.30",
+  "version": "v1.0.32",
   "feature": "UI-only: Custom LUT row in native Setup Menu",
   "base": {
     "file": "E125_v1.0.15_STAGE13_LOOK.BIN",
     "sha256": "02ca95d8b6b9c694c2ed126a6b78a5d10bd7fbcf75d8ff581162580dd660a499"
   },
   "output": {
-    "file": "E125_v1.0.30_LUT8_H1.BIN",
+    "file": "E125_v1.0.32_LUT8_H1.BIN",
     "sha256": "3878dc8bee0283b497a2a3a2d7423798d682b04eb9c14d4d1414dbd2da669181",
     "size": 93050944
   },
