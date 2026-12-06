@@ -1,0 +1,45 @@
+{
+  "format": "e125-fw-byte-patches/1",
+  "version": "v1.0.27",
+  "feature": "shutter sound default-ON without menu (E-M1 II unsupported-body workaround)",
+  "base": {
+    "file": "E125_v1.0.26_SHUTTER_SAFE.BIN",
+    "sha256": "c654849b691d8859fdaffeceb9122d0b38494d418ef7b0d9fef1630515ea1995"
+  },
+  "output": {
+    "file": "E125_v1.0.27_SHUTTER_AUTO.BIN",
+    "sha256": "cea99845a0674bcf61d07e037becb685e8de4af29c83e37fdc794eaf18113d97",
+    "size": 93050944
+  },
+  "patches": [
+    {
+      "decoded_body_offset": "0x239650",
+      "before": "00000000",
+      "after": "01000000",
+      "label": "config valid flag = 1"
+    },
+    {
+      "decoded_body_offset": "0x239654",
+      "before": "00000000",
+      "after": "02000000",
+      "label": "shutter sound key 0x401 = 2 (ON)"
+    },
+    {
+      "decoded_body_offset": "0x239658",
+      "before": "00000000",
+      "after": "03000000",
+      "label": "volume key 0x33e = 3"
+    },
+    {
+      "decoded_body_offset": "0x236f8c",
+      "before": "c8",
+      "after": "ca",
+      "label": "play gate 0x2fa beq -> bra"
+    }
+  ],
+  "notes": [
+    "Upstream em1ii-3.7 is DEVICE_TEST_CANDIDATE, physical_camera_verified=false;",
+    "the E-M1 II is explicitly excluded from electronic shutter sound support.",
+    "Menu page not observed on the real body; config is forced ON instead."
+  ]
+}
