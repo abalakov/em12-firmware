@@ -1,0 +1,139 @@
+{
+  "format": "e125-fw-byte-patches/1",
+  "version": "v1.0.34",
+  "feature": "8-slot record table + .cube pipeline merged into H1/Q-LUT UI",
+  "base": {
+    "file": "E125_v1.0.33_LUT8_QLUT.BIN",
+    "sha256": "26cee9e45b3cd248da631fcbfb0a0a6c39d8426b11785fe44ff4cbe057331f65",
+    "lineage": "v1.0.33 UI + v1.0.18 engine + v1.0.29 record table"
+  },
+  "output": {
+    "file": "E125_v1.0.34_LUT8_PIPELINE.BIN",
+    "sha256": "831bf70ddcbe467a0df4af2b792eb2b306ee19a8ab8aa369f33f525c1828243b",
+    "size": 93050944
+  },
+  "engine": {
+    "ptr": "0x612e6bc4",
+    "lut": [
+      1,
+      2,
+      3,
+      5,
+      0,
+      4,
+      6,
+      7
+    ]
+  },
+  "slots": [
+    {
+      "name": "ClassicChrome",
+      "recipe": "Astia"
+    },
+    {
+      "name": "ClassicNeg",
+      "recipe": "Classic Neg"
+    },
+    {
+      "name": "RicohNeg",
+      "recipe": "Eterna"
+    },
+    {
+      "name": "RicohPos",
+      "recipe": "Velvia"
+    },
+    {
+      "name": "Portra400",
+      "recipe": "Portra 400"
+    },
+    {
+      "name": "Gold200",
+      "recipe": "Polaroid"
+    },
+    {
+      "name": "Kodachrome64",
+      "recipe": "Kodachrome64"
+    },
+    {
+      "name": "CineStill800T",
+      "recipe": null
+    }
+  ],
+  "cube_fit": {
+    "file": "F:\\Downloads\\QQ\\Leica_M9_STD_33_Rec709.cube",
+    "sha256": "82c2b278961c0ffd12a984e8b95ea5fc2d0db873b086f25c62dad9ba0391339a",
+    "look": {
+      "hue": [
+        -1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "light": [
+        -2,
+        0,
+        0,
+        0,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -2
+      ],
+      "sat": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "notes": "test fit from Leica_M9_STD_33_Rec709.cube (33^3 .cube)"
+    }
+  },
+  "record_table_match": "v1.0.29 byte-exact (c22f449f1ed54984)",
+  "scope_note": "Picture-mode descriptor tables untouched; stock six names at +0x200 kept; 8 LUT names moved to +0x600. This is the DATA pipeline; H1/Q-LUT button-to-mode trigger hook is still a separate later step.",
+  "patches": [
+    {
+      "decoded_body_offset": "0x12c5927",
+      "before": "58692e61",
+      "after": "c46b2e61",
+      "label": "engine record-table ptr -> +0x300 (8 slots)"
+    },
+    {
+      "decoded_body_offset": "0x12c5930",
+      "before": "0102030500040000",
+      "after": "0102030500040607",
+      "label": "mode->record LUT [1,2,3,5,0,4,6,7]"
+    },
+    {
+      "decoded_body_offset": "0x12c5ba4",
+      "before": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "after": "0000190000001900000000000000000030f80000e803000018fc1900000000000000000018fc000018fc0000e8030000ffffffffffffffffffffffff0000ceff0000b5ffa8e4e7ffa00f190090e8e7ff78ec83ffe803b5ff0000ceff90e81900b80b1900a8e4b5ff00009cffffffffffffffffffffffffff0000e7ff30f8ceff0000b5ffd007ceffa00fe7ffe803e7ff48f4e7ff0000b5ff0000ceff7017e7ff0000e7ffd007e7ffffffffffffffffffffffffff0000000000000000e803000018fcceff30f8e7ff0000e7ff00000000e8030000e803000030f8ceffd00700000000e7ffffffffffffffffffffffffff18fc1900000019000000000018fce7ff00000000d007000018fc190000000000000000000000000000000000d0070000ffffffffffffffffffffffff18fc19000000190000000000e80319000000190030f8000018fc19000000000000000000e803190018fc190018fc0000ffffffffffffffffffffffff0000e7ff0000ceff18fce7ffe803ceffe803e7ffe803ceff0000ceff0000ceff0000e7ffd007e7ff18fce7ffe803ceffffffffffffffffffffffffffe803ceff000000000000e7ff0000e7ff0000e7ff0000e7ff0000000018fc00000000e7ff0000e7ff0000e7ff0000ceffffffffffffffffffffffffff",
+      "label": "8 LUT records (slot8 = .cube fit, = v1.0.29)"
+    },
+    {
+      "decoded_body_offset": "0x12c5ea4",
+      "before": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "after": "436c61737369634368726f6d6500436c61737369634e6567005269636f684e6567005269636f68506f7300506f7274726134303000476f6c64323030004b6f64616368726f6d6536340043696e655374696c6c3830305400ffffffffffffffff",
+      "label": "8 LUT names at +0x600 (stock names kept)"
+    }
+  ]
+}
