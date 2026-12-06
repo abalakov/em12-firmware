@@ -1,0 +1,70 @@
+{
+  "format": "e125-fw-byte-patches/1",
+  "profile": "E125 v1.0.19 LUT8 remap: Velvia/Kodachrome64 into stock menu",
+  "base": {
+    "file": "E125_v1.0.18_LUT8_ENGINE.BIN",
+    "sha256": "5099b089690e6b685b1aada5b69024feba725c2ea59a8f0b0874487df26d9147"
+  },
+  "output": {
+    "file": "E125_v1.0.19_LUT8_REMAP.BIN",
+    "sha256": "dadf1d2772fe2d9c50028c584dd776a030b91ae37d1700be995cb92521190eff",
+    "size": 93050944
+  },
+  "scope": "menu-safe LUT remap; slots 3/4 become Velvia/Kodachrome64, Polaroid/CrossProc drop out",
+  "patches": [
+    {
+      "offset": "0x12c5930",
+      "old": "0102030500040607",
+      "new": "0102030700060607",
+      "note": "LUT: mode3->rec7, mode5->rec6"
+    },
+    {
+      "offset": "0x126b520",
+      "old": "e16a2e61",
+      "new": "046b2e61",
+      "note": "table 0x126b4f8 slot3 name -> 0x240"
+    },
+    {
+      "offset": "0x126b52c",
+      "old": "e86a2e61",
+      "new": "0b6b2e61",
+      "note": "table 0x126b4f8 slot4 name -> 0x247"
+    },
+    {
+      "offset": "0x126e540",
+      "old": "e16a2e61",
+      "new": "046b2e61",
+      "note": "table 0x126e518 slot3 name -> 0x240"
+    },
+    {
+      "offset": "0x126e54c",
+      "old": "e86a2e61",
+      "new": "0b6b2e61",
+      "note": "table 0x126e518 slot4 name -> 0x247"
+    },
+    {
+      "offset": "0x1278fd8",
+      "old": "e16a2e61",
+      "new": "046b2e61",
+      "note": "table 0x1278fb0 slot3 name -> 0x240"
+    },
+    {
+      "offset": "0x1278fe4",
+      "old": "e86a2e61",
+      "new": "0b6b2e61",
+      "note": "table 0x1278fb0 slot4 name -> 0x247"
+    },
+    {
+      "offset": "0x127c070",
+      "old": "e16a2e61",
+      "new": "046b2e61",
+      "note": "table 0x127c048 slot3 name -> 0x240"
+    },
+    {
+      "offset": "0x127c07c",
+      "old": "e86a2e61",
+      "new": "0b6b2e61",
+      "note": "table 0x127c048 slot4 name -> 0x247"
+    }
+  ]
+}
