@@ -1,0 +1,22 @@
+{
+  "format": "e125-fw-byte-patches/1",
+  "profile": "E125 v1.0.30 focus-safe (v1.0.15 minus FCS whitelist bypass)",
+  "base": {
+    "file": "EM12_v1.0.15.BIN",
+    "sha256": "02ca95d8b6b9c694c2ed126a6b78a5d10bd7fbcf75d8ff581162580dd660a499"
+  },
+  "output": {
+    "file": "E125_v1.0.30_FOCUS_SAFE.BIN",
+    "sha256": "2f2da3a888934cbdba903a5bd635991cdafec6efaab0162945c872af6bb42fbb",
+    "size": 93050944
+  },
+  "block": 0,
+  "changed_bytes": 2,
+  "patches": [
+    {
+      "offset": "0x00635A2A",
+      "data": "c904",
+      "note": "restore focus-stacking lens-flag check (cbcb nop nop -> c904 bne)"
+    }
+  ]
+}
