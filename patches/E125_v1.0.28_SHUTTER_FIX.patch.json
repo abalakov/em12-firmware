@@ -1,0 +1,29 @@
+{
+  "format": "e125-fw-byte-patches/1",
+  "version": "v1.0.28",
+  "feature": "fix volume cache slot so shutter-sound play chain fires",
+  "base": {
+    "file": "E125_v1.0.27_SHUTTER_AUTO.BIN",
+    "sha256": "cea99845a0674bcf61d07e037becb685e8de4af29c83e37fdc794eaf18113d97"
+  },
+  "output": {
+    "file": "E125_v1.0.28_SHUTTER_FIX.BIN",
+    "sha256": "0e0f8dbfc16b9dc56d6bda3abd7f28a4c4402368b7ef191b90adb5045a232806",
+    "size": 93050944
+  },
+  "patches": [
+    {
+      "decoded_body_offset": "0x239658",
+      "before": "03000000",
+      "after": "01000000",
+      "label": "volume key 0x33E valid=1"
+    },
+    {
+      "decoded_body_offset": "0x23965c",
+      "before": "00000000",
+      "after": "03000000",
+      "label": "volume key 0x33E value=3"
+    }
+  ],
+  "root_cause": "v1.0.27 wrote volume=3 into the 0x33E cache VALID slot (0x239658) and left its VALUE slot (0x23965C)=0; getter then fell through to prop_get which returns 50 on E125, exceeding the 1..5 gate."
+}
