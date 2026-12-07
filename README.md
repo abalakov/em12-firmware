@@ -2,7 +2,25 @@
 
 E-M1 II（机型码 E125，原厂 v3.7.0）固件修改与逆向工作区。
 
-## 新线：v1.1.01 — v1.0.06 基底 + 六款胶片 LOOK（合成版）
+## 当前版本：v1.4.0 — 移植 E-M1 III 的 HUD 修复（方案 A）
+
+| 项目 | 值 |
+|---|---|
+| 固件文件 | `E125_v1.4.0_HUD.BIN`（93,050,944 B，见 GitHub Release **v1.4.0** 附件） |
+| SHA-256 | `8ba73b698e3a1a913120c3c4d88a43d5176b527d48bd48fa7bef256dd3f60325` |
+| 基底 | `E125_v1.3.0_C_IDFIX.BIN`（SHA `6895f09b868dea2d179fd8e635385a3f55e5703d18cc740f14baf5e5b422374f`，真机已验证 LUT） |
+| 改动量 | block0 明文 204 B / 8 处写入区，其余 4 个块逐字节不动 |
+| 状态 | 静态语义 59/59、运行时 DRAM 探针 16/16、13 帧导航回归 14/14 一致；fid=17 字模仍待真机目视 |
+| 保底版 | `E125_v1.4.0_HUD_FID25.BIN`（fid=25 + 去冒号标签），对应补丁清单见交付报告 §7 |
+
+将上游 E-M1 III `apply_lut_ux_enhancements` 的 HUD 修复移植到 E125：标签框 **48 → 112 px**、
+字体 **fid 25 → 17**，HUD 短名改为固件内置的 8 槽唯一 tag（`1:LEM` … `8:HAS`）。
+上游主分支实时读 SD 卡名字，E-M1 II 的 loader 内存布局不同，本版走上游 fallback 的静态名表（详见报告 §4）。
+
+补丁清单：[`patches/E125_v1.4.0_HUD.patch.json`](patches/E125_v1.4.0_HUD.patch.json)
+完整报告：[`docs/E125_v1.4.0_HUD移植_交付报告.md`](docs/E125_v1.4.0_HUD移植_交付报告.md)
+
+## 并行线：v1.1.01 — v1.0.06 基底 + 六款胶片 LOOK（合成版）
 
 | 项目 | 值 |
 |---|---|
@@ -42,7 +60,10 @@ E-M1 II（机型码 E125，原厂 v3.7.0）固件修改与逆向工作区。
 
 ## 下载
 
-固件二进制放在 GitHub Releases 的 **v1.0.15** 附件中（本仓库不跟踪打包的 BIN）。原厂恢复固件同样作为该 Release 的附件提供。
+固件二进制放在 GitHub Releases 附件中（本仓库不跟踪打包的 BIN）：
+
+- **v1.4.0**：`E125_v1.4.0_HUD.BIN`（推荐 A 版），见 Release **v1.4.0**。
+- **v1.0.15**：`E125_v1.0.15_STAGE13_LOOK.BIN`，原厂恢复固件 `E125_v3.7.0_FACTORY.BIN` 同在该 Release。
 
 **v1.1.01 暂未发布 Release**，按下方「从源码重建」在本地复现即可，产物 SHA 为 `739d430e…`。
 
@@ -73,7 +94,7 @@ MENU → [拍摄菜单 1] → [画面模式 / Picture Mode]
 ```
 firmware/   打包固件与原厂恢复固件（不进 git，见 Release 附件）
 extracted/  原厂解包明文 body（23MB，逆向地址基准）
-patches/    v1.0.15 补丁清单（base64 / hex 偏移格式）
+patches/    各版本补丁清单（base64 / hex 偏移格式，含 v1.4.0 HUD）
 scripts/    构建、验证、逆向分析脚本（已改为仓库相对路径）
 upstream/   官方 E-M1X Stage13 补丁 manifest（逆向输入）
 docs/       移植报告、真机验收报告、刷机说明、解包说明
@@ -114,6 +135,7 @@ node scripts/disfull.mjs <binary> <start> <count>   # MN10300 反汇编
 
 | 版本 | 说明 |
 |---|---|
+| v1.4.0 | v1.3.0-C 基底 + E-M1 III HUD 修复（112 px 标签框、fid=17、内置 8 槽名表），A 版已发布 Release，待真机目视字模 |
 | v1.1.01 | **新线**：v1.0.06 基底（自动 ISO 25600）+ 六款胶片 LOOK，排除光圈/焦点包围/视频限时/景深白名单 |
 | v1.0.15 | Stage13 胶片 LOOK（v1.1.01 的 LOOK 组件来源，真机通过） |
 | v1.0.14 | 自研 LUT CURVE8（真机曾死机，原因：原厂 CALL mask=0xf0 不保护 A1） |
