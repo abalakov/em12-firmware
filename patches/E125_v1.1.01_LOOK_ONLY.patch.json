@@ -1,0 +1,211 @@
+{
+  "format": "e125-fw-byte-patches/1",
+  "profile": "E125 v1.1.01 = v1.0.06 base (auto ISO 25600) + Stage13 six film LOOKs",
+  "base": {
+    "file": "E125_v3.7.0_FACTORY.BIN",
+    "sha256": "691a8a8e90af75b3848b70856a3a49ef24d72394cdfd2766fa37bdfe6325de70"
+  },
+  "output": {
+    "file": "E125_v1.1.01_LOOK_ONLY.BIN",
+    "sha256": "739d430e6655f445549396c84c99c30b6c1b71bc638622f9f14af5414ae6f2cd",
+    "size": 93050944
+  },
+  "block": 0,
+  "changed_bytes": 933,
+  "features": {
+    "kept_from_v1.0.06": [
+      "auto-iso-25600 (9)"
+    ],
+    "added": [
+      "stage13 film LOOK core (27)"
+    ],
+    "dropped": [
+      "ring-native / 光圈调节 (13)",
+      "focus-stack-all-lens / 焦点包围 (1)",
+      "stage13 video-limit (3)",
+      "stage13 fcs-whitelist / 景深合成白名单 (1)"
+    ]
+  },
+  "patches": [
+    {
+      "offset": "0x004CEDD4",
+      "data": "70008000f6ca4e60ec1a4d602c00020000030000",
+      "note": "auto-iso-25600: iso_upper_registry_0x70"
+    },
+    {
+      "offset": "0x004CEDE8",
+      "data": "ac008000f6ca4e60ec1a4d602c00020000030000",
+      "note": "auto-iso-25600: iso_upper_registry_0xac"
+    },
+    {
+      "offset": "0x00419959",
+      "data": "fac9000d",
+      "note": "auto-iso-25600: ae_clamp_cmp1"
+    },
+    {
+      "offset": "0x0041995F",
+      "data": "2e000d",
+      "note": "auto-iso-25600: ae_clamp_mov1"
+    },
+    {
+      "offset": "0x00419ABE",
+      "data": "2c000d",
+      "note": "auto-iso-25600: ae_clamp_mov2"
+    },
+    {
+      "offset": "0x00416E95",
+      "data": "fac8000d",
+      "note": "auto-iso-25600: ae_clamp_cmp2"
+    },
+    {
+      "offset": "0x00416E9B",
+      "data": "2c000d",
+      "note": "auto-iso-25600: ae_clamp_mov3"
+    },
+    {
+      "offset": "0x0041873D",
+      "data": "2c000d",
+      "note": "auto-iso-25600: ae_clamp_mov4"
+    },
+    {
+      "offset": "0x0041874C",
+      "data": "2c000d",
+      "note": "auto-iso-25600: ae_clamp_mov5"
+    },
+    {
+      "offset": "0x012C58A4",
+      "data": "f8feec42044608430c4710cd55000004f1e05d1004f84030f4454144a50cc9f7580459085c0c5d10f8fe14dd535d10fff060f8fefccd2b000004f8fe04f1e1f8220cfad0b002850cf061f87012f86102f870162104201829ffc9efdc995f10fff8fefc2cd300ddd83cfffe0004f8fe04a008c40300fcdc50692e61f400853cf254fcdc58692e61f150df000401020305000400000000190000001900000000000000000030f80000e803000018fc1900000000000000000018fc000018fc0000e803000000ffff000001010100ffff0018fc1900000019000000000018fce7ff00000000d007000018fc190000000000000000000000000000000000d0070000ff0000fffffefefefefdfdfe0000ceff00009cffa8e4e7ffa00f190090e8e7ff78ec38ffe8039cff0000ceff90e81900b80b1900a8e49cff00006afffdfefe00fffbfefefffcfcfc0000e7ff30f8ceff00009cffd007ceffa00fe7ffe803e7ff48f4e7ff00009cff0000ceff7017e7ff0000e7ffd007e7fffefefdfefefdfcfbfefdfdfd18fc19000000190000000000e80319000000190030f8000018fc19000000000000000000e803190018fc190018fc0000fffffefefefefdfdfefffeffd007320000000000d007e7ffd007e7ffd0070000b80b000000001900e803e7ffe8030000b80be7ffb80b0000b80b1900030202030100020303020304ffffffff417374696100506f727472612034303000436c6173736963204e656700457465726e6100506f6c61726f69640043726f73732050726f632e00ffffffffffffff",
+      "note": "Stage13 wrapper blob (relocated for E125)"
+    },
+    {
+      "offset": "0x003CB893",
+      "data": "dc11a0ef00",
+      "note": "call applier -> jmp Stage13 wrapper"
+    },
+    {
+      "offset": "0x004BC710",
+      "data": "0b",
+      "note": "picture-profile count byte 0x06 -> 0x0B (6 LOOKs visible)"
+    },
+    {
+      "offset": "0x0126B4F8",
+      "data": "01001b00c46a2e6100000000",
+      "note": "LOOK descriptor table 0x0126B4F8 entry 0"
+    },
+    {
+      "offset": "0x0126B504",
+      "data": "01001b00ca6a2e6101000000",
+      "note": "LOOK descriptor table 0x0126B4F8 entry 1"
+    },
+    {
+      "offset": "0x0126B510",
+      "data": "01001b00d56a2e6102000000",
+      "note": "LOOK descriptor table 0x0126B4F8 entry 2"
+    },
+    {
+      "offset": "0x0126B51C",
+      "data": "01001b00e16a2e6105000000",
+      "note": "LOOK descriptor table 0x0126B4F8 entry 3"
+    },
+    {
+      "offset": "0x0126B528",
+      "data": "01001b00e86a2e6103000000",
+      "note": "LOOK descriptor table 0x0126B4F8 entry 4"
+    },
+    {
+      "offset": "0x0126B534",
+      "data": "01001b00f16a2e6100000000",
+      "note": "LOOK descriptor table 0x0126B4F8 entry 5"
+    },
+    {
+      "offset": "0x0126E518",
+      "data": "01001b00c46a2e6100000000",
+      "note": "LOOK descriptor table 0x0126E518 entry 0"
+    },
+    {
+      "offset": "0x0126E524",
+      "data": "01001b00ca6a2e6101000000",
+      "note": "LOOK descriptor table 0x0126E518 entry 1"
+    },
+    {
+      "offset": "0x0126E530",
+      "data": "01001b00d56a2e6102000000",
+      "note": "LOOK descriptor table 0x0126E518 entry 2"
+    },
+    {
+      "offset": "0x0126E53C",
+      "data": "01001b00e16a2e6105000000",
+      "note": "LOOK descriptor table 0x0126E518 entry 3"
+    },
+    {
+      "offset": "0x0126E548",
+      "data": "01001b00e86a2e6103000000",
+      "note": "LOOK descriptor table 0x0126E518 entry 4"
+    },
+    {
+      "offset": "0x0126E554",
+      "data": "01001b00f16a2e6102000000",
+      "note": "LOOK descriptor table 0x0126E518 entry 5"
+    },
+    {
+      "offset": "0x01278FB0",
+      "data": "01001b00c46a2e6100000000",
+      "note": "LOOK descriptor table 0x01278FB0 entry 0"
+    },
+    {
+      "offset": "0x01278FBC",
+      "data": "01001b00ca6a2e6101000000",
+      "note": "LOOK descriptor table 0x01278FB0 entry 1"
+    },
+    {
+      "offset": "0x01278FC8",
+      "data": "01001b00d56a2e6102000000",
+      "note": "LOOK descriptor table 0x01278FB0 entry 2"
+    },
+    {
+      "offset": "0x01278FD4",
+      "data": "01001b00e16a2e6105000000",
+      "note": "LOOK descriptor table 0x01278FB0 entry 3"
+    },
+    {
+      "offset": "0x01278FE0",
+      "data": "01001b00e86a2e6103000000",
+      "note": "LOOK descriptor table 0x01278FB0 entry 4"
+    },
+    {
+      "offset": "0x01278FEC",
+      "data": "01001b00f16a2e6100000000",
+      "note": "LOOK descriptor table 0x01278FB0 entry 5"
+    },
+    {
+      "offset": "0x0127C048",
+      "data": "01001b00c46a2e6100000000",
+      "note": "LOOK descriptor table 0x0127C048 entry 0"
+    },
+    {
+      "offset": "0x0127C054",
+      "data": "01001b00ca6a2e6101000000",
+      "note": "LOOK descriptor table 0x0127C048 entry 1"
+    },
+    {
+      "offset": "0x0127C060",
+      "data": "01001b00d56a2e6102000000",
+      "note": "LOOK descriptor table 0x0127C048 entry 2"
+    },
+    {
+      "offset": "0x0127C06C",
+      "data": "01001b00e16a2e6105000000",
+      "note": "LOOK descriptor table 0x0127C048 entry 3"
+    },
+    {
+      "offset": "0x0127C078",
+      "data": "01001b00e86a2e6103000000",
+      "note": "LOOK descriptor table 0x0127C048 entry 4"
+    },
+    {
+      "offset": "0x0127C084",
+      "data": "01001b00f16a2e6102000000",
+      "note": "LOOK descriptor table 0x0127C048 entry 5"
+    }
+  ]
+}

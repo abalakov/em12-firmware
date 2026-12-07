@@ -2,7 +2,26 @@
 
 E-M1 II（机型码 E125，原厂 v3.7.0）固件修改与逆向工作区。
 
-## 最新稳定版：v1.0.15 — Stage13 胶片 LOOK（已真机验收）
+## 新线：v1.1.01 — v1.0.06 基底 + 六款胶片 LOOK（合成版）
+
+| 项目 | 值 |
+|---|---|
+| 固件文件 | `E125_v1.1.01_LOOK_ONLY.BIN`（93,050,944 B） |
+| SHA-256 | `739d430e6655f445549396c84c99c30b6c1b71bc638622f9f14af5414ae6f2cd` |
+| 内部版本字段 | `0x3700`（未改，设置菜单仍显示 3.7.0） |
+| 补丁规模 | 36 处 / 933 字节 |
+| 状态 | 模拟器 PASS（1.07 亿指令 0 fault）+ 菜单取证，待真机拍验收 |
+
+**成分**：从 v1.0.06（`NO_IR_NO_UI`，相机最后一次硬件完全正常的版本）打基底，
+**去掉光圈调节与焦点包围**，**只加六款胶片 LOOK**，别的一概不加。
+
+- ✅ 自动 ISO 上限 25600（9 处，继承自 v1.0.06，真机已验证）
+- ✅ 六款胶片 LOOK 核心（27 处，继承自 v1.0.15 Stage13 移植）
+- ❌ 光圈环 / 光圈调节、焦点包围（焦点堆栈）、视频限时解除、景深合成白名单 —— 全部排除
+
+报告：[`docs/E125_v1.1.01_LOOK_ONLY_合成版报告.md`](docs/E125_v1.1.01_LOOK_ONLY_合成版报告.md)
+
+## 上一稳定版：v1.0.15 — Stage13 胶片 LOOK（已真机验收）
 
 > 实验分支 **v1.0.29**（八槽机内 LUT，模拟器 PASS、未真机验证）见 [`docs/E125_v1.0.29_八槽LUT菜单报告.md`](docs/E125_v1.0.29_八槽LUT菜单报告.md)。它把八个 LUT 接进原厂画面模式菜单，不刷主用机身。
 
@@ -25,6 +44,8 @@ E-M1 II（机型码 E125，原厂 v3.7.0）固件修改与逆向工作区。
 
 固件二进制放在 GitHub Releases 的 **v1.0.15** 附件中（本仓库不跟踪打包的 BIN）。原厂恢复固件同样作为该 Release 的附件提供。
 
+**v1.1.01 暂未发布 Release**，按下方「从源码重建」在本地复现即可，产物 SHA 为 `739d430e…`。
+
 **解包后的明文 body 随仓库分发**：`extracted/E125_v3.7.0_body.bin`（23 MB，原厂 block 0 去混淆后的代码/数据基准）。这是所有补丁和逆向的地址基准，可直接用于反汇编和查表。来源、SHA、重新生成方法见 [`docs/E125_固件解包说明.md`](docs/E125_固件解包说明.md)。
 
 ## 刷机
@@ -42,6 +63,7 @@ E-M1 II（机型码 E125，原厂 v3.7.0）固件修改与逆向工作区。
 ```
 MENU → [拍摄菜单 1] → [画面模式 / Picture Mode]
      → 光标移到 [Custom / 自定义] → 按右方向键进入
+     → Picture Mode 行再按右键 → 展开六个 LOOK 名称
 ```
 
 进去后能看到六个新名字。**必须退回顶层把当前画面模式选中为 `Custom`，成像才会套用参数**；只在子菜单看名字不会改变拍摄结果。
@@ -63,7 +85,8 @@ assets/     真机照片对比图
 需要 Python 3；`firmware/E125_v3.7.0_FACTORY.BIN` 必须存在（从 Release 附件下载后放到该路径）。
 
 ```bash
-python scripts/build_e125_stage13.py
+python scripts/build_e125_stage13.py     # v1.0.15
+python scripts/build_e125_v1101.py       # v1.1.01（v1.0.06 基底 + LOOK）
 ```
 
 脚本会：
@@ -79,6 +102,7 @@ python scripts/build_e125_stage13.py
 
 ```bash
 python scripts/verify_e125_stage13.py --fw firmware/E125_v1.0.15_STAGE13_LOOK.BIN --port 18915
+python scripts/verify_e125_v1101.py --port 18911
 python scripts/stage13_coverage.py
 python scripts/look_tables_audit.py
 node scripts/disfull.mjs <binary> <start> <count>   # MN10300 反汇编
@@ -90,11 +114,12 @@ node scripts/disfull.mjs <binary> <start> <count>   # MN10300 反汇编
 
 | 版本 | 说明 |
 |---|---|
-| v1.0.15 | Stage13 胶片 LOOK（当前 latest，真机通过） |
+| v1.1.01 | **新线**：v1.0.06 基底（自动 ISO 25600）+ 六款胶片 LOOK，排除光圈/焦点包围/视频限时/景深白名单 |
+| v1.0.15 | Stage13 胶片 LOOK（v1.1.01 的 LOOK 组件来源，真机通过） |
 | v1.0.14 | 自研 LUT CURVE8（真机曾死机，原因：原厂 CALL mask=0xf0 不保护 A1） |
 | v1.0.16 | v1.0.14 的 A1 修复版，未真机验证；与 Stage13 线无关 |
 | v1.0.12 | 自研 LUT CURVE，代码洞越界导致真机死机 |
-| v1.0.06 | NO_IR_NO_UI，曾真机通过 |
+| v1.0.06 | NO_IR_NO_UI，曾真机通过（v1.1.01 的基底） |
 
 ## 免责声明
 
