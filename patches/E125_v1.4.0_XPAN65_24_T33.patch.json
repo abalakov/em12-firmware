@@ -1,0 +1,69 @@
+{
+ "base": "F:\\User\\OM-EM12-NEW\\OUT\\01_FIRMWARE\\v1.4.0\\E125_v1.4.0_HUD.BIN",
+ "out": "F:\\User\\OM-EM12-NEW\\OUT\\02_LAB\\E125_lab_t33_rowtbl_20261212.BIN",
+ "sha256": "c2bb3e09def8f4d8be320f9a75662930dd4a1aba083c4843544f6e5ea0d75b8a",
+ "t26": {
+  "window_idx6": "0x6050ad0c",
+  "row6": [
+   "0x60556daa",
+   "0x60556f48"
+  ],
+  "validator": "0x4cf7ac",
+  "rule": "0x47f618"
+ },
+ "lvbox": {
+  "cave": "0x12c5f00",
+  "stub_bytes": 100,
+  "W": 640,
+  "H": 240,
+  "stubs": [
+   "0x612e6f20",
+   "0x612e6f2f",
+   "0x612e6f3e",
+   "0x612e6f4d",
+   "0x612e6f58",
+   "0x612e6f63",
+   "0x612e6f6e",
+   "0x612e6f79"
+  ]
+ },
+ "rowtbl": [
+  {
+   "va": "0x6021b1c4",
+   "old": [
+    560,
+    480
+   ],
+   "new": [
+    720,
+    266
+   ],
+   "note": "base720  7:6 -> 65:24"
+  },
+  {
+   "va": "0x6021b1f8",
+   "old": [
+    784,
+    672
+   ],
+   "new": [
+    1008,
+    372
+   ],
+   "note": "base1008 7:6 -> 65:24"
+  },
+  {
+   "va": "0x6021b22c",
+   "old": [
+    896,
+    768
+   ],
+   "new": [
+    1024,
+    378
+   ],
+   "note": "base1024 7:6 -> 65:24"
+  }
+ ],
+ "edits": 28
+}
