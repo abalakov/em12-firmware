@@ -1,0 +1,52 @@
+{
+  "format": "e125-fw-byte-patches/1",
+  "version": "v1.0.33",
+  "feature": "UI-only: Q-LUT entry in native Button Function list",
+  "base": {
+    "file": "E125_v1.0.32_LUT8_H1.BIN",
+    "sha256": "3878dc8bee0283b497a2a3a2d7423798d682b04eb9c14d4d1414dbd2da669181"
+  },
+  "output": {
+    "file": "E125_v1.0.33_LUT8_QLUT.BIN",
+    "sha256": "26cee9e45b3cd248da631fcbfb0a0a6c39d8426b11785fe44ff4cbe057331f65",
+    "size": 93050944
+  },
+  "patches": [
+    {
+      "decoded_body_offset": "0x12c5e00",
+      "before": "ffffffffffff",
+      "after": "512d4c555400",
+      "label": "Q-LUT badge string"
+    },
+    {
+      "decoded_body_offset": "0x12c5e20",
+      "before": "ffffffffffffffffffffff",
+      "after": "437573746f6d204c555400",
+      "label": "Q-LUT label string"
+    },
+    {
+      "decoded_body_offset": "0x12c5e40",
+      "before": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "after": "50726573733a20437573746f6d204c5554206f6e2f6f66662e0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "label": "Q-LUT help string"
+    },
+    {
+      "decoded_body_offset": "0x128c264",
+      "before": "0400f90cc8cf2a61a0050000",
+      "after": "01001b00406e2e61a0050000",
+      "label": "Button Function: Flicker Scan -> Custom LUT"
+    },
+    {
+      "decoded_body_offset": "0x128c5c4",
+      "before": "0400ec0cc8cf2a61a0050000",
+      "after": "01001b00606e2e61a0050000",
+      "label": "Button Function help -> Q-LUT text"
+    },
+    {
+      "decoded_body_offset": "0x128c390",
+      "before": "0300331cc8cf2a61a0050000",
+      "after": "01001b00206e2e61a0050000",
+      "label": "Button Function badge -> Q-LUT"
+    }
+  ]
+}

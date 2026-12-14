@@ -1,0 +1,28 @@
+{
+  "format": "e125-fw-byte-patches/1",
+  "version": "v1.0.23",
+  "feature": "XPAN 65:24 real capture crop (stride8 + u32 mirror output tables id7)",
+  "base": {
+    "file": "E125_v1.0.22_XPAN_CAPTURE.BIN",
+    "sha256": "c5bfe658dbd1293fd0999e9c2f2a010c8e4459fdc8341e2ee9dcf081e1c12dcf"
+  },
+  "output": {
+    "file": "E125_v1.0.23_XPAN_CAPTURE2.BIN",
+    "sha256": "3bb8ed974f30fc3e11c71f6a34be8b34ae17c55948eafc1841d74c904ea446db",
+    "size": 93050944
+  },
+  "patches": [
+    {
+      "decoded_body_offset": "0xb17458",
+      "before": "c011300f07000000",
+      "after": "4014800707000000",
+      "label": "stride8 output table id7"
+    },
+    {
+      "decoded_body_offset": "0xb96278",
+      "before": "c0110000300f0000",
+      "after": "4014000080070000",
+      "label": "u32 mirror output table id7 w/h"
+    }
+  ]
+}

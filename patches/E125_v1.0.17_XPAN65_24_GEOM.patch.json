@@ -1,0 +1,244 @@
+{
+  "format": "e125-fw-byte-patches/1",
+  "profile": "E125 v1.0.17 XPAN 65:24 phase-1 geometry (on v1.0.15 Stage13)",
+  "base": {
+    "file": "E125_v1.0.15_STAGE13_LOOK.BIN",
+    "sha256": "02ca95d8b6b9c694c2ed126a6b78a5d10bd7fbcf75d8ff581162580dd660a499"
+  },
+  "output": {
+    "file": "E125_v1.0.17_XPAN65_24_GEOM.BIN",
+    "sha256": "dd9d1a51d77ea4c4e5fc415ed2007c55b5ef7c4a67155233b66a735ef019cfc0",
+    "size": 93050944
+  },
+  "scope": "geometry + menu label only; AF/LV switch sites not ported",
+  "patches": [
+    {
+      "offset": "0x24d510",
+      "old": "0706",
+      "new": "4118",
+      "note": "aspect id6 ratio 7:6 -> 65:24"
+    },
+    {
+      "offset": "0x1fa1a4",
+      "old": "3002e001",
+      "new": "d0021001",
+      "note": "aspect id6 geometry 560x480 -> 720x272 @VA 0x6021B1B0"
+    },
+    {
+      "offset": "0x1fa1d8",
+      "old": "1003a002",
+      "new": "f0037001",
+      "note": "aspect id6 geometry 784x672 -> 1008x368 @VA 0x6021B1E4"
+    },
+    {
+      "offset": "0x1fa20c",
+      "old": "80030003",
+      "new": "00048001",
+      "note": "aspect id6 geometry 896x768 -> 1024x384 @VA 0x6021B218"
+    },
+    {
+      "offset": "0x25f02c",
+      "old": "80030003",
+      "new": "00048001",
+      "note": "aspect id6 geometry 896x768 -> 1024x384 @VA 0x60280038"
+    },
+    {
+      "offset": "0x25f054",
+      "old": "80030003",
+      "new": "00048001",
+      "note": "aspect id6 geometry 896x768 -> 1024x384 @VA 0x60280060"
+    },
+    {
+      "offset": "0x25f07c",
+      "old": "6004c003",
+      "new": "0005e001",
+      "note": "aspect id6 geometry 1120x960 -> 1280x480 @VA 0x60280088"
+    },
+    {
+      "offset": "0x25f0a4",
+      "old": "3002e001",
+      "new": "8002f000",
+      "note": "aspect id6 geometry 560x480 -> 640x240 @VA 0x602800B0"
+    },
+    {
+      "offset": "0x25f11c",
+      "old": "9006a005",
+      "new": "8007c002",
+      "note": "aspect id6 geometry 1680x1440 -> 1920x704 @VA 0x60280128"
+    },
+    {
+      "offset": "0x25f144",
+      "old": "3002e001",
+      "new": "8002f000",
+      "note": "aspect id6 geometry 560x480 -> 640x240 @VA 0x60280150"
+    },
+    {
+      "offset": "0x25f16c",
+      "old": "9006a005",
+      "new": "8007c002",
+      "note": "aspect id6 geometry 1680x1440 -> 1920x704 @VA 0x60280178"
+    },
+    {
+      "offset": "0x25f194",
+      "old": "6004c003",
+      "new": "0005e001",
+      "note": "aspect id6 geometry 1120x960 -> 1280x480 @VA 0x602801A0"
+    },
+    {
+      "offset": "0x25f1bc",
+      "old": "3002e001",
+      "new": "8002f000",
+      "note": "aspect id6 geometry 560x480 -> 640x240 @VA 0x602801C8"
+    },
+    {
+      "offset": "0x25f554",
+      "old": "e01be817",
+      "new": "e01fc00b",
+      "note": "aspect id6 geometry 7136x6120 -> 8160x3008 @VA 0x60280560"
+    },
+    {
+      "offset": "0x25f578",
+      "old": "b013e010",
+      "new": "80165008",
+      "note": "aspect id6 geometry 5040x4320 -> 5760x2128 @VA 0x60280584"
+    },
+    {
+      "offset": "0x51b044",
+      "old": "80030003",
+      "new": "00048001",
+      "note": "aspect id6 geometry 896x768 -> 1024x384 @VA 0x6053C050"
+    },
+    {
+      "offset": "0x122d400",
+      "old": "0a0000000400bd0cb0d82461",
+      "new": "060000000400f100b0d82461",
+      "note": "menu label 17:9 -> Panorama @VA 0x6124E3E4"
+    },
+    {
+      "offset": "0x128a810",
+      "old": "0a0000000400bd0cc0b72a61",
+      "new": "060000000400f100c0b72a61",
+      "note": "menu label 17:9 -> Panorama @VA 0x612AB7F4"
+    },
+    {
+      "offset": "0x121388c",
+      "old": "0a0000004042236106000000",
+      "new": "060000004042236106000000",
+      "note": "aspect option list 17:9 -> 6 @VA 0x61234870"
+    },
+    {
+      "offset": "0x12138d4",
+      "old": "0a0000004042236106000000",
+      "new": "060000004042236106000000",
+      "note": "aspect option list 17:9 -> 6 @VA 0x612348B8"
+    },
+    {
+      "offset": "0x121391c",
+      "old": "0a0000007042236106000000",
+      "new": "060000007042236106000000",
+      "note": "aspect option list 17:9 -> 6 @VA 0x61234900"
+    },
+    {
+      "offset": "0x1213964",
+      "old": "0a0000007042236106000000",
+      "new": "060000007042236106000000",
+      "note": "aspect option list 17:9 -> 6 @VA 0x61234948"
+    },
+    {
+      "offset": "0x12139ac",
+      "old": "0a0000004045236106000000",
+      "new": "060000004045236106000000",
+      "note": "aspect option list 17:9 -> 6 @VA 0x61234990"
+    },
+    {
+      "offset": "0x12139f4",
+      "old": "0a0000004045236106000000",
+      "new": "060000004045236106000000",
+      "note": "aspect option list 17:9 -> 6 @VA 0x612349D8"
+    },
+    {
+      "offset": "0x1213a3c",
+      "old": "0a0000007045236106000000",
+      "new": "060000007045236106000000",
+      "note": "aspect option list 17:9 -> 6 @VA 0x61234A20"
+    },
+    {
+      "offset": "0x1213a84",
+      "old": "0a0000004045236106000000",
+      "new": "060000004045236106000000",
+      "note": "aspect option list 17:9 -> 6 @VA 0x61234A68"
+    },
+    {
+      "offset": "0x1213acc",
+      "old": "0a0000003046236106000000",
+      "new": "060000003046236106000000",
+      "note": "aspect option list 17:9 -> 6 @VA 0x61234AB0"
+    },
+    {
+      "offset": "0x1213b14",
+      "old": "0a0000003046236106000000",
+      "new": "060000003046236106000000",
+      "note": "aspect option list 17:9 -> 6 @VA 0x61234AF8"
+    },
+    {
+      "offset": "0x1213b8c",
+      "old": "0a0000001048236106000000",
+      "new": "060000001048236106000000",
+      "note": "aspect option list 17:9 -> 6 @VA 0x61234B70"
+    },
+    {
+      "offset": "0x1213bec",
+      "old": "0a0000001048236106000000",
+      "new": "060000001048236106000000",
+      "note": "aspect option list 17:9 -> 6 @VA 0x61234BD0"
+    },
+    {
+      "offset": "0x1287aec",
+      "old": "0a00000078882a6105000000",
+      "new": "0600000078882a6105000000",
+      "note": "aspect option list 17:9 -> 6 @VA 0x612A8AD0"
+    },
+    {
+      "offset": "0x1287b34",
+      "old": "0a00000078882a6105000000",
+      "new": "0600000078882a6105000000",
+      "note": "aspect option list 17:9 -> 6 @VA 0x612A8B18"
+    },
+    {
+      "offset": "0x1287b7c",
+      "old": "0a000000b8892a6105000000",
+      "new": "06000000b8892a6105000000",
+      "note": "aspect option list 17:9 -> 6 @VA 0x612A8B60"
+    },
+    {
+      "offset": "0x1287bc4",
+      "old": "0a000000b8892a6105000000",
+      "new": "06000000b8892a6105000000",
+      "note": "aspect option list 17:9 -> 6 @VA 0x612A8BA8"
+    },
+    {
+      "offset": "0x1287c0c",
+      "old": "0a00000040892a6105000000",
+      "new": "0600000040892a6105000000",
+      "note": "aspect option list 17:9 -> 6 @VA 0x612A8BF0"
+    },
+    {
+      "offset": "0x1287c54",
+      "old": "0a00000040892a6105000000",
+      "new": "0600000040892a6105000000",
+      "note": "aspect option list 17:9 -> 6 @VA 0x612A8C38"
+    },
+    {
+      "offset": "0x1287c9c",
+      "old": "0a000000808a2a6105000000",
+      "new": "06000000808a2a6105000000",
+      "note": "aspect option list 17:9 -> 6 @VA 0x612A8C80"
+    },
+    {
+      "offset": "0x1287ce4",
+      "old": "0a000000808a2a6105000000",
+      "new": "06000000808a2a6105000000",
+      "note": "aspect option list 17:9 -> 6 @VA 0x612A8CC8"
+    }
+  ]
+}

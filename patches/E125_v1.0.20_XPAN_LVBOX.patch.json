@@ -1,0 +1,106 @@
+{
+  "base": "E125_v1.0.17_XPAN65_24_GEOM.BIN",
+  "version": "v1.0.20",
+  "feature": "XPAN 65:24 LV framing boxes",
+  "cave": "0x12C5F00",
+  "W": 640,
+  "H": 240,
+  "patches": [
+    {
+      "decoded_body_offset": "0x12C5F00",
+      "before": "ffffffffffffffffffffffffffffff",
+      "after": "2c800242282cf000422cdc6e485dff",
+      "label": "LV box stub 0 (640x240 -> 0x608bb798)"
+    },
+    {
+      "decoded_body_offset": "0x12C5F0F",
+      "before": "ffffffffffffffffffffffffffffff",
+      "after": "2c800242282cf000422cdc6f4a5dff",
+      "label": "LV box stub 1 (640x240 -> 0x608bb9a8)"
+    },
+    {
+      "decoded_body_offset": "0x12C5F1E",
+      "before": "ffffffffffffffffffffffffffffff",
+      "after": "2c800242242cf0004228dce84d5dff",
+      "label": "LV box stub 2 (640x240 -> 0x608bbd30)"
+    },
+    {
+      "decoded_body_offset": "0x12C5F2D",
+      "before": "ffffffffffffffffffffff",
+      "after": "2f80022ef000dcbcc65dff",
+      "label": "LV box stub 3 (640x240 -> 0x608c360f)"
+    },
+    {
+      "decoded_body_offset": "0x12C5F38",
+      "before": "ffffffffffffffffffffff",
+      "after": "2f80022ef000dca7c75dff",
+      "label": "LV box stub 4 (640x240 -> 0x608c3705)"
+    },
+    {
+      "decoded_body_offset": "0x12C5F43",
+      "before": "ffffffffffffffffffffff",
+      "after": "2d80022cf000dcdcb25eff",
+      "label": "LV box stub 5 (640x240 -> 0x608d2245)"
+    },
+    {
+      "decoded_body_offset": "0x12C5F4E",
+      "before": "ffffffffffffffffffffff",
+      "after": "2c80022df000dcaad15eff",
+      "label": "LV box stub 6 (640x240 -> 0x608d411e)"
+    },
+    {
+      "decoded_body_offset": "0x12C5F59",
+      "before": "ffffffffffffffffffffff",
+      "after": "2480022ff000dccaaf62ff",
+      "label": "LV box stub 7 (640x240 -> 0x60911f49)"
+    },
+    {
+      "decoded_body_offset": "0xB0E8E4",
+      "before": "6bb78b60",
+      "after": "206f2e61",
+      "label": "LV box jt[0] case0 -> stub"
+    },
+    {
+      "decoded_body_offset": "0xB0E910",
+      "before": "7bb98b60",
+      "after": "2f6f2e61",
+      "label": "LV box jt[1] case0 -> stub"
+    },
+    {
+      "decoded_body_offset": "0xB0E93C",
+      "before": "03bd8b60",
+      "after": "3e6f2e61",
+      "label": "LV box jt[2] case0 -> stub"
+    },
+    {
+      "decoded_body_offset": "0xB11534",
+      "before": "f2358c60",
+      "after": "4d6f2e61",
+      "label": "LV box jt[3] case0 -> stub"
+    },
+    {
+      "decoded_body_offset": "0xB11560",
+      "before": "e8368c60",
+      "after": "586f2e61",
+      "label": "LV box jt[4] case0 -> stub"
+    },
+    {
+      "decoded_body_offset": "0xB1A820",
+      "before": "28228d60",
+      "after": "636f2e61",
+      "label": "LV box jt[5] case0 -> stub"
+    },
+    {
+      "decoded_body_offset": "0xB1AD60",
+      "before": "01418d60",
+      "after": "6e6f2e61",
+      "label": "LV box jt[6] case0 -> stub"
+    },
+    {
+      "decoded_body_offset": "0xB2BED4",
+      "before": "2c1f9160",
+      "after": "796f2e61",
+      "label": "LV box jt[7] case0 -> stub"
+    }
+  ]
+}

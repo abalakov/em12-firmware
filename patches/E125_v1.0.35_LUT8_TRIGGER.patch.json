@@ -1,0 +1,67 @@
+{
+  "format": "e125-fw-byte-patches/1",
+  "version": "v1.0.35",
+  "feature": "trigger hook framework: helper reads RAM state; H1/Q-LUT entry stubs",
+  "base": {
+    "file": "E125_v1.0.34_LUT8_PIPELINE.BIN",
+    "sha256": "831bf70ddcbe467a0df4af2b792eb2b306ee19a8ab8aa369f33f525c1828243b"
+  },
+  "output": {
+    "file": "E125_v1.0.35_LUT8_TRIGGER.BIN",
+    "sha256": "02d93cc3961badd4b30c8220806294acbe9ef495c3a54eabcb1538aea45617f9",
+    "size": 93050944
+  },
+  "layout": {
+    "state": "0x612e6f44",
+    "reader": "0x612e6f64",
+    "h1_toggle": "0x612e6f84",
+    "qlut_cycle": "0x612e6fa4",
+    "cycle_table": "0x612e6fc4",
+    "toggle_table": "0x612e6fcc"
+  },
+  "scope_note": "Hook infrastructure + data-path only. Physical button/menu OK -> entry stub event binding is NOT wired; needs E125 event-handler address or real-camera calibration. Entry stubs are verified by direct call in the emulator.",
+  "patches": [
+    {
+      "decoded_body_offset": "0x12c590a",
+      "before": "ddd83cfffe0004",
+      "after": "dd3a0600000004",
+      "label": "helper mode read -> state reader stub"
+    },
+    {
+      "decoded_body_offset": "0x12c5f24",
+      "before": "ff",
+      "after": "01",
+      "label": "LUT state byte (init look=1)"
+    },
+    {
+      "decoded_body_offset": "0x12c5f44",
+      "before": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "after": "fcdc446f2e6100f400df0004ffffffffffffffffffffffffffffffffffffffff",
+      "label": "reader stub"
+    },
+    {
+      "decoded_body_offset": "0x12c5f64",
+      "before": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "after": "fcdd446f2e6100f401fcdccc6f2e61f400fcdc446f2e6160df0004ffffffffff",
+      "label": "H1 toggle stub"
+    },
+    {
+      "decoded_body_offset": "0x12c5f84",
+      "before": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "after": "fcdd446f2e6100f401fcdcc46f2e61f400fcdc446f2e6160df0004ffffffffff",
+      "label": "Q-LUT cycle stub"
+    },
+    {
+      "decoded_body_offset": "0x12c5fa4",
+      "before": "ffffffffffffffff",
+      "after": "0102030405060700",
+      "label": "Q-LUT cycle table (+1 mod 8)"
+    },
+    {
+      "decoded_body_offset": "0x12c5fac",
+      "before": "ffffffffffffffff",
+      "after": "0100010101010101",
+      "label": "H1 toggle table (0<->1)"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "format": "e125-fw-byte-patches/1",
+  "version": "v1.0.23-DIAG_H",
+  "feature": "throwaway one-shot locator for capture height source",
+  "base": {
+    "file": "E125_v1.0.23_XPAN_CAPTURE2.BIN",
+    "sha256": "3bb8ed974f30fc3e11c71f6a34be8b34ae17c55948eafc1841d74c904ea446db"
+  },
+  "output": {
+    "file": "E125_v1.0.23_DIAG_H.BIN",
+    "sha256": "33bed25e0c4dd943af9c4d27fc94467be1a2a77908112be8e5410c909e78255e",
+    "size": 93050944
+  },
+  "read_me": "Flash, shoot ONE Panorama JPG, read its height: 1001=u16whcode row0 / 1102=stride8 id2 / 1203=u32 id1 / 1304=sizeClass row0 / 1405=sizeClass row1 / 1506=u32 id7 mirror / 3888=none of these",
+  "patches": [
+    {
+      "decoded_body_offset": "0x4e9cd0",
+      "before": "300f",
+      "after": "e903",
+      "label": "u16whcode row0 4:3 height"
+    },
+    {
+      "decoded_body_offset": "0xb17432",
+      "before": "300f",
+      "after": "4e04",
+      "label": "stride8 id2 4:3 height"
+    },
+    {
+      "decoded_body_offset": "0xb96240",
+      "before": "300f",
+      "after": "b304",
+      "label": "u32 id1 4:3 height"
+    },
+    {
+      "decoded_body_offset": "0x4dec08",
+      "before": "300f",
+      "after": "1805",
+      "label": "size-class row0 height"
+    },
+    {
+      "decoded_body_offset": "0x4dec1c",
+      "before": "300f",
+      "after": "7d05",
+      "label": "size-class row1 height"
+    },
+    {
+      "decoded_body_offset": "0xb96288",
+      "before": "300f",
+      "after": "e205",
+      "label": "u32 id7 mirror height"
+    }
+  ]
+}

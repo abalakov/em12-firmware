@@ -1,0 +1,27 @@
+{
+  "format": "e125-fw-byte-patches/1",
+  "version": "v1.0.36",
+  "feature": "bind 8-slot LUT look to real picture-mode setting 0x6F (helper id 0xD3 -> 0x6F)",
+  "base": {
+    "file": "E125_v1.0.34_LUT8_PIPELINE.BIN",
+    "sha256": "831bf70ddcbe467a0df4af2b792eb2b306ee19a8ab8aa369f33f525c1828243b"
+  },
+  "output": {
+    "file": "E125_v1.0.36_LUT8_EVENTBIND.BIN",
+    "sha256": "badd93f9ace701a47c0494530a55f505bcceff0620f413590aae0ab17072c8e3",
+    "size": 93050944
+  },
+  "discovery": {
+    "setting_written_on_picture_mode_ok": "0x6F (111)",
+    "getter_reads_after_switch": "0x6F x5, 0xD3 x0",
+    "nav_path": "menu,right,down,right"
+  },
+  "patches": [
+    {
+      "decoded_body_offset": "0x12c5908",
+      "before": "d3",
+      "after": "6f",
+      "label": "Stage13 helper: mov 0xD3,d0 -> mov 0x6F,d0"
+    }
+  ]
+}

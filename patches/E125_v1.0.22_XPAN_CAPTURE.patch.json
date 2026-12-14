@@ -1,0 +1,34 @@
+{
+  "format": "e125-fw-byte-patches/1",
+  "version": "v1.0.22",
+  "feature": "XPAN 65:24 real capture crop (u16whcode photo-output tables)",
+  "base": {
+    "file": "E125_v1.0.21_XPAN_MENU.BIN",
+    "sha256": "6e18e7109513a8aa20a1b26a28a845ef28923b06fcb600d8f56e8f4931fb583f"
+  },
+  "output": {
+    "file": "E125_v1.0.22_XPAN_CAPTURE.BIN",
+    "sha256": "c5bfe658dbd1293fd0999e9c2f2a010c8e4459fdc8341e2ee9dcf081e1c12dcf",
+    "size": 93050944
+  },
+  "patches": [
+    {
+      "decoded_body_offset": "0x4e9cec",
+      "before": "c011300f0706",
+      "after": "401480074118",
+      "label": "capture table 0x4e9cce id6 4544x3888 7:6 -> 5184x1920 65:24"
+    },
+    {
+      "decoded_body_offset": "0x51ad60",
+      "before": "500f200d0706",
+      "after": "801170064118",
+      "label": "capture table 0x51ad42 id6 3920x3360 7:6 -> 4480x1648 65:24"
+    },
+    {
+      "decoded_body_offset": "0x51afac",
+      "before": "7023601e0706",
+      "after": "8028f00e4118",
+      "label": "capture table 0x51af8e id6 9072x7776 7:6 -> 10368x3824 65:24"
+    }
+  ]
+}
