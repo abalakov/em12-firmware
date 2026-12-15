@@ -1,0 +1,14 @@
+{
+  "image": "0x60021020",
+  "getter": "0x2b95e2",
+  "setter": "0x2da87e",
+  "movie": "0x33399e",
+  "movieWrapper": "0x33396f",
+  "entry": "0x235cc8",
+  "dispatcher": "0x3cb80c",
+  "base": "42f6de3a633e22466c3cb3f51848d59e42cfb83d88fb6099cd6be6506e6c7a8b",
+  "movieSeconds": 8388607,
+  "moviePatch": "0x3339a0",
+  "iconHook": "0xe73be2",
+  "iconCode": "0x12c5eac"
+}

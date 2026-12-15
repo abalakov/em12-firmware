@@ -1,0 +1,130 @@
+{
+  "version": "1.5.1-alpha",
+  "base": "42f6de3a633e22466c3cb3f51848d59e42cfb83d88fb6099cd6be6506e6c7a8b",
+  "sha256": "f7f4111fcd7755d66cced276d795d29dcf708b5d366d9f82f0d2a8183ea2543e",
+  "size": 93050944,
+  "stages": [
+    {
+      "version": "1.5.0-pm7",
+      "base": "42f6de3a633e22466c3cb3f51848d59e42cfb83d88fb6099cd6be6506e6c7a8b",
+      "sha256": "6f860ee5ca0a59e9d81fdea500c0360b15b3ce7ccabfb904e08e41b45375cc53",
+      "size": 93050944,
+      "blocks": [
+        "15c6d7fe5e66055d82bff2412172a737a7431d3e23d6dceaa7861dd0babc0d54",
+        "e7407c2520adeeae0e0ecde918a8988672022b6bbe9ba8ede06169aac776ea9d",
+        "ed5208fb2bf833a364883d8df35d33e07a57f1254636881913efa322f118e8b8",
+        "b812f596d9b47f33e5bbeb6dfb9299b77f84e2812dd54d61ff7b725e3ff3a6f6",
+        "65c5c0b582e7d91a9943a2335feb773306f8db730ae68687f634f9bb981d1399"
+      ],
+      "changes": [
+        {
+          "key": "moviePatch",
+          "offset": 3357088,
+          "size": 25,
+          "before": "a006c814a003c810a008c80ca009c808a004c809ca0d2ccc06",
+          "after": "a006c811a003c80da004c811f8c401a004c910fcccffff7f00"
+        },
+        {
+          "key": "iconCode",
+          "offset": 19685036,
+          "size": 38,
+          "before": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "after": "5844a000c918f1ec70a004c9115c0cfa00140aa003c90700fa10100af1ec70a015dc1addbaff"
+        },
+        {
+          "key": "iconHook",
+          "offset": 15154146,
+          "size": 5,
+          "before": "f1ec70a015",
+          "after": "dcca224500"
+        }
+      ],
+      "previousLimits": {
+        "3": 1740,
+        "4": 7200,
+        "6": 1740,
+        "8": 1740,
+        "9": 1740
+      },
+      "movieSeconds": 8388607,
+      "unchangedMode4": 7200,
+      "infoPage": 4
+    },
+    {
+      "version": "1.5.0-pm8",
+      "base": "6f860ee5ca0a59e9d81fdea500c0360b15b3ce7ccabfb904e08e41b45375cc53",
+      "sha256": "f7f4111fcd7755d66cced276d795d29dcf708b5d366d9f82f0d2a8183ea2543e",
+      "size": 93050944,
+      "blocks": [
+        "6e04b1f7b975883af885c9d1b4965897387626b281c36324c916ce592fb67cac",
+        "e7407c2520adeeae0e0ecde918a8988672022b6bbe9ba8ede06169aac776ea9d",
+        "ed5208fb2bf833a364883d8df35d33e07a57f1254636881913efa322f118e8b8",
+        "b812f596d9b47f33e5bbeb6dfb9299b77f84e2812dd54d61ff7b725e3ff3a6f6",
+        "65c5c0b582e7d91a9943a2335feb773306f8db730ae68687f634f9bb981d1399"
+      ],
+      "changes": [
+        {
+          "key": "moviePatch",
+          "offset": 3357088,
+          "size": 30,
+          "before": "a006c811a003c80da004c811f8c401a004c910fcccffff7f00ca052c201c",
+          "after": "a006c814a003c810a008c80ca009c808a004c804ca0dfcccffffffffcbcb"
+        },
+        {
+          "key": "scale",
+          "offset": 3355920,
+          "size": 24,
+          "before": "5d20f0425a24fa058000f618a4c714f80110a000c938ca0b",
+          "after": "5d205a24aaffc812f042fa058000f618a4c710ca05cbcbcb"
+        },
+        {
+          "key": "info",
+          "offset": 19685036,
+          "size": 84,
+          "before": "5844a000c918f1ec70a004c9115c0cfa00140aa003c90700fa10100af1ec70a015dc1addbaffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "after": "5858fc8158b223615844a000c928f1ec70a004c90e5c0cfa00140aa003c812ca15a014c9115c0cfa00140aa018c90700fa10100af1ec70a015dc02ddbaffffffffffffffffffffffffffffffffffffffffffffff"
+        },
+        {
+          "key": "fisheye",
+          "offset": 4754484,
+          "size": 12,
+          "before": "a005d007ec804a6008000000",
+          "after": "a005d007fc804a6007000000"
+        },
+        {
+          "key": "osd",
+          "offset": 18980984,
+          "size": 289,
+          "before": "0300fb10206a23613a0000000300fc10206a23613b0000000300fd10206a23610800000003000f11206a23610a00000003001311206a23610c00000003001511206a23610d00000003001911206a23610e00000003001a11206a23610f00000003001d11206a23611100000003001f11206a23611200000003002211206a23611300000003002311206a23611a00000003002711206a23611b00000003002811206a23613c0000000300db1b206a23610108000003003011206a23610208000003003111206a23610900000003003211206a2361010a000003003311206a2361020a000003003411206a23610b00000003003511206a2361010c000003003611206a2361020c000003003711206a2361010d000003003811206a2361020d000003",
+          "after": "f8feec42044608430c4710dd25000000f040580459085c0c5d10f8fe1400421c04420cdc33e7b3ffcbcbcbcbcbcbcbcbfca89c78fa61a004c6698254fcdcd01e4662f3b0bf00c85bfcac20d5fb61a00bc93dfca02c5ffa61b000c833f80010a001c806a002c928fca458b223618501fcc8d002e001c80c8502fcc800040003c90efcdc5cb22361f4588f51ca1afcdc5cb22361f418a500c80a00f4482fff00ca0600dff0402ed002a502c9052e80028001420c4e082c020042042c00002d0000f1e99cddd6dbb3fff05c8001420c4e082c020042042c00002dde01f1e99cddbbdbb3fff05c8001420c4e082cdc0142042c00002d02002502009cdd9fdbb3fff05c8001420c4e082cdc0142048828fe2d02002502009cdd83dbb3fff05c00dff040"
+        },
+        {
+          "key": "state",
+          "offset": 18981432,
+          "size": 8,
+          "before": "206a2361021a0000",
+          "after": "0000000000000000"
+        },
+        {
+          "key": "display",
+          "offset": 13993928,
+          "size": 6,
+          "before": "00421c04420c",
+          "after": "dcb0184c00cb"
+        }
+      ],
+      "noTimeCapModes": [
+        3,
+        4,
+        6,
+        8,
+        9
+      ],
+      "sentinel": 4294967295,
+      "infoPages": [
+        4,
+        20
+      ]
+    }
+  ]
+}

@@ -2,13 +2,13 @@
 
 E-M1 II（机型码 E125，原厂 v3.7.0）固件修改与逆向工作区。固件二进制在 [GitHub Releases](https://github.com/jinl1874/em12-firmware/releases) 下载（本仓库不跟踪打包的 BIN）。
 
-## 1.5 Alpha 色轮移植版本（基于 v1.4.8 XPAN8 开发）
+## 1.5.1 Alpha 色轮移植版本（基于 v1.4.8 XPAN8 开发）
 
-本分支为 E-M1 II（E125）移植了十二色区色轮，可在超级菜单的「影像风格 → 色轮配置」中按 INFO 编辑。保留 XPAN 65:24 和原有色彩创造。
+本分支在 1.5.0 Alpha 的色轮和 XPAN 基础上，新增普通录像固定时长限制解除、半按保留侧边参数、录像细红框及实验性鱼眼补偿菜单解锁。已初步实测，暂未发现重大问题。
 
-**已通过初步实机检验，暂未发现新的 Bug 或漏洞，仍需更多测试。** 欢迎反馈冷启动、C 档切换、色彩预览与 JPEG 成片表现。正式版仍为 v1.4.8。
+**鱼眼补偿**　已测自动对焦镜头未见明显矫正，手动鱼眼镜头尚未测试，不保证有效。刷写前请阅读已知限制和免责声明。
 
-[版本说明与构建方法](docs/E125_v1.5.0-alpha_ColorWheel_README.md) · [补丁清单](patches/E125_v1.5.0-alpha_ColorWheel.patch.json)
+[下载 1.5.1 Alpha](https://github.com/jinl1874/em12-firmware/releases/tag/v1.5.1-alpha) · [用法、免责声明与构建](docs/E125_v1.5.1-alpha_ColorWheel_README.md) · [补丁清单](patches/E125_v1.5.1-alpha_ColorWheel.patch.json)
 
 ## 最新版本：v1.4.8 — XPAN 65:24（Latest · 真机全验）
 
