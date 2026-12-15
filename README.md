@@ -2,6 +2,14 @@
 
 E-M1 II（机型码 E125，原厂 v3.7.0）固件修改与逆向工作区。固件二进制在 [GitHub Releases](https://github.com/jinl1874/em12-firmware/releases) 下载（本仓库不跟踪打包的 BIN）。
 
+## 1.5 Alpha 色轮移植版本（基于 v1.4.8 XPAN8 开发）
+
+本分支为 E-M1 II（E125）移植了十二色区色轮，可在超级菜单的「影像风格 → 色轮配置」中按 INFO 编辑。保留 XPAN 65:24 和原有色彩创造。
+
+**已通过初步实机检验，暂未发现新的 Bug 或漏洞，仍需更多测试。** 欢迎反馈冷启动、C 档切换、色彩预览与 JPEG 成片表现。正式版仍为 v1.4.8。
+
+[版本说明与构建方法](docs/E125_v1.5.0-alpha_ColorWheel_README.md) · [补丁清单](patches/E125_v1.5.0-alpha_ColorWheel.patch.json)
+
 ## 最新版本：v1.4.8 — XPAN 65:24（Latest · 真机全验）
 
 | 项目 | 值 |
