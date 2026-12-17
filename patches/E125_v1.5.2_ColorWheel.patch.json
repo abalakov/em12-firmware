@@ -1,0 +1,1156 @@
+{
+  "inputs": [
+    "7758308a3629647518b6ac3beb9edcde1ea25e46970b5a60da6116ed85d7a352",
+    "bbf4a7278b554f09b1cf31c60613fab073cfaddbc14ac1c2cc0b831647717e52",
+    "6d42990a233cf57b3c2ccff6959472a29ec44c6e568aec2d98bf6a5bf49b1d72"
+  ],
+  "sha256": "f389b87341174d250c08487a7c78f1f1dc7fcdf651a438d411c25466130d869a",
+  "blocks": [
+    "cf562b5fc7c36b2f6a71cb06b66167df951f59dda8e29a4046493bbc431a0f21",
+    "e8f3e66424a8e81ad20f3236340751b1d70091a25e6c299ab0689645f96d2fc1",
+    "ed5208fb2bf833a364883d8df35d33e07a57f1254636881913efa322f118e8b8",
+    "b812f596d9b47f33e5bbeb6dfb9299b77f84e2812dd54d61ff7b725e3ff3a6f6",
+    "65c5c0b582e7d91a9943a2335feb773306f8db730ae68687f634f9bb981d1399"
+  ],
+  "labels": [
+    {
+      "id": "0xa03",
+      "before": "@A066@ 静音 @A067@",
+      "after": "@A066@电子快门@A067@"
+    },
+    {
+      "id": "0xa04",
+      "before": "@A068@ 静音 @A067@",
+      "after": "@A068@电子快门@A067@"
+    },
+    {
+      "id": "0xa05",
+      "before": "@A069@ 静音 @A067@",
+      "after": "@A069@电子快门@A067@"
+    },
+    {
+      "id": "0xa06",
+      "before": "@A06A@ 静音 @A067@",
+      "after": "@A06A@电子快门@A067@"
+    },
+    {
+      "id": "0xa07",
+      "before": "@A06B@ 静音 @A067@",
+      "after": "@A06B@电子快门@A067@"
+    },
+    {
+      "id": "0xa08",
+      "before": "@A06C@ 静音 @A067@",
+      "after": "@A06C@电子快门@A067@"
+    },
+    {
+      "id": "0xa0e",
+      "before": "快门减震@A06D@/静音@A067@",
+      "after": "快门减震@A06D@/电子快门@A067@"
+    },
+    {
+      "id": "0xa0f",
+      "before": "调整静音拍摄\r\n或快门减震拍摄的设置。",
+      "after": "调整电子快门拍摄\r\n或快门减震拍摄的设置。"
+    },
+    {
+      "id": "0xa10",
+      "before": "静音@A067@",
+      "after": "电子快门@A067@"
+    },
+    {
+      "id": "0xa11",
+      "before": "启用静音拍摄。\r\n闪光灯或 @A004@ 将不工作。\r\n请选择快门释放延迟时间。",
+      "after": "启用电子快门拍摄。\r\n闪光灯或 @A004@ 将不工作。\r\n请选择快门释放延迟时间。"
+    },
+    {
+      "id": "0xa15",
+      "before": "在静音拍摄时降噪不工作。",
+      "after": "在电子快门拍摄时降噪不工作。"
+    },
+    {
+      "id": "0xa16",
+      "before": "即使在静音拍摄时\r\n降噪也会工作。\r\n在降噪准备过程中\r\n将会听到快门音。",
+      "after": "即使在电子快门拍摄时\r\n降噪也会工作。\r\n在降噪准备过程中\r\n将会听到快门音。"
+    },
+    {
+      "id": "0xaba",
+      "before": "@A0B1@ 静音 @A074@",
+      "after": "@A0B1@电子快门@A074@"
+    },
+    {
+      "id": "0xaf7",
+      "before": "静音@A067@模式设置",
+      "after": "电子快门@A067@模式设置"
+    },
+    {
+      "id": "0xafa",
+      "before": "启用静音拍摄。\r\n选择快门延迟\r\n释放时间。",
+      "after": "启用电子快门拍摄。\r\n选择快门延迟\r\n释放时间。"
+    }
+  ],
+  "strings": [
+    "关",
+    "原声",
+    "轻响",
+    "连响",
+    "PENTAX ME",
+    "A92",
+    "Z8",
+    "Kodak",
+    "Ciallo",
+    "Nyan",
+    "关闭电子快门声。",
+    "电子快门声：原声。",
+    "快门声：单声清响",
+    "快门声：三连响",
+    "快门声：Pentax ME",
+    "快门声：A92",
+    "快门声：Z8",
+    "快门声：Kodak Brownie",
+    "快门声音：Ciallo",
+    "电子快门声：Nyan。",
+    "电子快门声",
+    "AF-ON",
+    "按下按钮触发相机对焦活动"
+  ],
+  "changes": [
+    [
+      "0x21b45",
+      4,
+      "audio load end"
+    ],
+    [
+      "0xbae6e0",
+      72,
+      "page list and decoder lock"
+    ],
+    [
+      "0xbae5b0",
+      108,
+      "bounded page allocation"
+    ],
+    [
+      "0xbae650",
+      33,
+      "decoder enter"
+    ],
+    [
+      "0xbae680",
+      14,
+      "decoder leave"
+    ],
+    [
+      "0x4ba314",
+      19,
+      "sound ID guard"
+    ],
+    [
+      "0x236700",
+      152,
+      "playback descriptor and private gate"
+    ],
+    [
+      "0x236680",
+      34,
+      "moved playback bridge"
+    ],
+    [
+      "0x783020",
+      6,
+      "playback"
+    ],
+    [
+      "0x4ba328",
+      38,
+      "channel"
+    ],
+    [
+      "0x783197",
+      6,
+      "channel"
+    ],
+    [
+      "0x4ba350",
+      32,
+      "volume"
+    ],
+    [
+      "0x7834eb",
+      5,
+      "volume"
+    ],
+    [
+      "0x70c240",
+      132,
+      "shutter event"
+    ],
+    [
+      "0x70e5b4",
+      131,
+      "shutter event"
+    ],
+    [
+      "0x84b831",
+      5,
+      "1.4.9"
+    ],
+    [
+      "0x84e53b",
+      8,
+      "1.4.9"
+    ],
+    [
+      "0xba77e0",
+      28108,
+      "ES sound library"
+    ],
+    [
+      "0x4d20dc",
+      4,
+      "sound IDs"
+    ],
+    [
+      "0x4d20e4",
+      1,
+      "1.4.9"
+    ],
+    [
+      "0x27661c",
+      16,
+      "1.4.9"
+    ],
+    [
+      "0x11fa854",
+      16,
+      "1.4.9"
+    ],
+    [
+      "0x11feaf0",
+      8,
+      "1.4.9"
+    ],
+    [
+      "0x1203c62",
+      12,
+      "1.4.9"
+    ],
+    [
+      "0x12112bc",
+      28,
+      "ES menu"
+    ],
+    [
+      "0x1230a24",
+      28,
+      "ES menu"
+    ],
+    [
+      "0x4ba370",
+      8,
+      "sound title"
+    ],
+    [
+      "0x4ba378",
+      2760,
+      "dialogs"
+    ],
+    [
+      "0xedc7fa",
+      4,
+      "dialog table"
+    ],
+    [
+      "0xedc80e",
+      1,
+      "dialog count"
+    ],
+    [
+      "0x124ea20",
+      12,
+      "sound dialog"
+    ],
+    [
+      "0x4bae40",
+      62,
+      "photo button choices"
+    ],
+    [
+      "0x4ce5b8",
+      4,
+      "photo button table"
+    ],
+    [
+      "0x4ce5c0",
+      2,
+      "photo button count"
+    ],
+    [
+      "0x4ce5cc",
+      4,
+      "photo button table"
+    ],
+    [
+      "0x4ce5d4",
+      2,
+      "photo button count"
+    ],
+    [
+      "0x4ce5e0",
+      4,
+      "photo button table"
+    ],
+    [
+      "0x4ce5e8",
+      2,
+      "photo button count"
+    ],
+    [
+      "0x4ce5f4",
+      4,
+      "photo button table"
+    ],
+    [
+      "0x4ce5fc",
+      2,
+      "photo button count"
+    ],
+    [
+      "0x4ce608",
+      4,
+      "photo button table"
+    ],
+    [
+      "0x4ce610",
+      2,
+      "photo button count"
+    ],
+    [
+      "0x4ce61c",
+      4,
+      "photo button table"
+    ],
+    [
+      "0x4ce624",
+      2,
+      "photo button count"
+    ],
+    [
+      "0x4ce630",
+      4,
+      "photo button table"
+    ],
+    [
+      "0x4ce638",
+      2,
+      "photo button count"
+    ],
+    [
+      "0x4ce644",
+      4,
+      "photo button table"
+    ],
+    [
+      "0x4ce64c",
+      2,
+      "photo button count"
+    ],
+    [
+      "0x4ce658",
+      4,
+      "photo button table"
+    ],
+    [
+      "0x4ce660",
+      2,
+      "photo button count"
+    ],
+    [
+      "0x4bae80",
+      64,
+      "photo button choices"
+    ],
+    [
+      "0x4ce66c",
+      4,
+      "photo button table"
+    ],
+    [
+      "0x4ce674",
+      2,
+      "photo button count"
+    ],
+    [
+      "0x4baec0",
+      22,
+      "remap"
+    ],
+    [
+      "0xd11ceb",
+      7,
+      "remap"
+    ],
+    [
+      "0x4baed8",
+      85,
+      "allow_af"
+    ],
+    [
+      "0xe29aa8",
+      7,
+      "allow_af"
+    ],
+    [
+      "0x4baf30",
+      576,
+      "AF label table"
+    ],
+    [
+      "0x128c614",
+      4,
+      "button label pointer"
+    ],
+    [
+      "0x128c60a",
+      2,
+      "button label size"
+    ],
+    [
+      "0x128c630",
+      4,
+      "button label pointer"
+    ],
+    [
+      "0x128c626",
+      2,
+      "button label size"
+    ],
+    [
+      "0x128c64c",
+      4,
+      "button label pointer"
+    ],
+    [
+      "0x128c642",
+      2,
+      "button label size"
+    ],
+    [
+      "0x128c668",
+      4,
+      "button label pointer"
+    ],
+    [
+      "0x128c65e",
+      2,
+      "button label size"
+    ],
+    [
+      "0x128c684",
+      4,
+      "button label pointer"
+    ],
+    [
+      "0x128c67a",
+      2,
+      "button label size"
+    ],
+    [
+      "0x128c6a0",
+      4,
+      "button label pointer"
+    ],
+    [
+      "0x128c696",
+      2,
+      "button label size"
+    ],
+    [
+      "0x128c6bc",
+      4,
+      "button label pointer"
+    ],
+    [
+      "0x128c6b2",
+      2,
+      "button label size"
+    ],
+    [
+      "0x128c6d8",
+      4,
+      "button label pointer"
+    ],
+    [
+      "0x128c6ce",
+      2,
+      "button label size"
+    ],
+    [
+      "0x128c6f4",
+      4,
+      "button label pointer"
+    ],
+    [
+      "0x128c6ea",
+      2,
+      "button label size"
+    ],
+    [
+      "0x128c710",
+      4,
+      "button label pointer"
+    ],
+    [
+      "0x128c706",
+      2,
+      "button label size"
+    ],
+    [
+      "0x128c72c",
+      4,
+      "button label pointer"
+    ],
+    [
+      "0x128c722",
+      2,
+      "button label size"
+    ],
+    [
+      "0x128c748",
+      4,
+      "button label pointer"
+    ],
+    [
+      "0x128c73e",
+      2,
+      "button label size"
+    ],
+    [
+      "0x128c764",
+      4,
+      "button label pointer"
+    ],
+    [
+      "0x128c75a",
+      2,
+      "button label size"
+    ],
+    [
+      "0x128c780",
+      4,
+      "button label pointer"
+    ],
+    [
+      "0x128c776",
+      2,
+      "button label size"
+    ],
+    [
+      "0x128c79c",
+      4,
+      "button label pointer"
+    ],
+    [
+      "0x128c792",
+      2,
+      "button label size"
+    ],
+    [
+      "0x128c7b8",
+      4,
+      "button label pointer"
+    ],
+    [
+      "0x128c7ae",
+      2,
+      "button label size"
+    ],
+    [
+      "0x128c7d4",
+      4,
+      "button label pointer"
+    ],
+    [
+      "0x128c7ca",
+      2,
+      "button label size"
+    ],
+    [
+      "0x128c7f0",
+      4,
+      "button label pointer"
+    ],
+    [
+      "0x128c7e6",
+      2,
+      "button label size"
+    ],
+    [
+      "0x128c80c",
+      4,
+      "button label pointer"
+    ],
+    [
+      "0x128c802",
+      2,
+      "button label size"
+    ],
+    [
+      "0x128c828",
+      4,
+      "button label pointer"
+    ],
+    [
+      "0x128c81e",
+      2,
+      "button label size"
+    ],
+    [
+      "0x4bb170",
+      576,
+      "AF label table"
+    ],
+    [
+      "0x128c61c",
+      4,
+      "button label pointer"
+    ],
+    [
+      "0x128c60e",
+      2,
+      "button label size"
+    ],
+    [
+      "0x128c638",
+      4,
+      "button label pointer"
+    ],
+    [
+      "0x128c62a",
+      2,
+      "button label size"
+    ],
+    [
+      "0x128c654",
+      4,
+      "button label pointer"
+    ],
+    [
+      "0x128c646",
+      2,
+      "button label size"
+    ],
+    [
+      "0x128c670",
+      4,
+      "button label pointer"
+    ],
+    [
+      "0x128c662",
+      2,
+      "button label size"
+    ],
+    [
+      "0x128c68c",
+      4,
+      "button label pointer"
+    ],
+    [
+      "0x128c67e",
+      2,
+      "button label size"
+    ],
+    [
+      "0x128c6a8",
+      4,
+      "button label pointer"
+    ],
+    [
+      "0x128c69a",
+      2,
+      "button label size"
+    ],
+    [
+      "0x128c6c4",
+      4,
+      "button label pointer"
+    ],
+    [
+      "0x128c6b6",
+      2,
+      "button label size"
+    ],
+    [
+      "0x128c6e0",
+      4,
+      "button label pointer"
+    ],
+    [
+      "0x128c6d2",
+      2,
+      "button label size"
+    ],
+    [
+      "0x128c6fc",
+      4,
+      "button label pointer"
+    ],
+    [
+      "0x128c6ee",
+      2,
+      "button label size"
+    ],
+    [
+      "0x128c718",
+      4,
+      "button label pointer"
+    ],
+    [
+      "0x128c70a",
+      2,
+      "button label size"
+    ],
+    [
+      "0x128c734",
+      4,
+      "button label pointer"
+    ],
+    [
+      "0x128c726",
+      2,
+      "button label size"
+    ],
+    [
+      "0x128c750",
+      4,
+      "button label pointer"
+    ],
+    [
+      "0x128c742",
+      2,
+      "button label size"
+    ],
+    [
+      "0x128c76c",
+      4,
+      "button label pointer"
+    ],
+    [
+      "0x128c75e",
+      2,
+      "button label size"
+    ],
+    [
+      "0x128c788",
+      4,
+      "button label pointer"
+    ],
+    [
+      "0x128c77a",
+      2,
+      "button label size"
+    ],
+    [
+      "0x128c7a4",
+      4,
+      "button label pointer"
+    ],
+    [
+      "0x128c796",
+      2,
+      "button label size"
+    ],
+    [
+      "0x128c7c0",
+      4,
+      "button label pointer"
+    ],
+    [
+      "0x128c7b2",
+      2,
+      "button label size"
+    ],
+    [
+      "0x128c7dc",
+      4,
+      "button label pointer"
+    ],
+    [
+      "0x128c7ce",
+      2,
+      "button label size"
+    ],
+    [
+      "0x128c7f8",
+      4,
+      "button label pointer"
+    ],
+    [
+      "0x128c7ea",
+      2,
+      "button label size"
+    ],
+    [
+      "0x128c814",
+      4,
+      "button label pointer"
+    ],
+    [
+      "0x128c806",
+      2,
+      "button label size"
+    ],
+    [
+      "0x128c830",
+      4,
+      "button label pointer"
+    ],
+    [
+      "0x128c822",
+      2,
+      "button label size"
+    ],
+    [
+      "0x4bb3b0",
+      516,
+      "AF label table"
+    ],
+    [
+      "0x12738ec",
+      4,
+      "button label pointer"
+    ],
+    [
+      "0x12738f0",
+      2,
+      "button label size"
+    ],
+    [
+      "0x1273910",
+      4,
+      "button label pointer"
+    ],
+    [
+      "0x1273914",
+      2,
+      "button label size"
+    ],
+    [
+      "0x1273934",
+      4,
+      "button label pointer"
+    ],
+    [
+      "0x1273938",
+      2,
+      "button label size"
+    ],
+    [
+      "0x1273958",
+      4,
+      "button label pointer"
+    ],
+    [
+      "0x127395c",
+      2,
+      "button label size"
+    ],
+    [
+      "0x127397c",
+      4,
+      "button label pointer"
+    ],
+    [
+      "0x1273980",
+      2,
+      "button label size"
+    ],
+    [
+      "0x12739a0",
+      4,
+      "button label pointer"
+    ],
+    [
+      "0x12739a4",
+      2,
+      "button label size"
+    ],
+    [
+      "0x1273a30",
+      4,
+      "button label pointer"
+    ],
+    [
+      "0x1273a34",
+      2,
+      "button label size"
+    ],
+    [
+      "0x1273a54",
+      4,
+      "button label pointer"
+    ],
+    [
+      "0x1273a58",
+      2,
+      "button label size"
+    ],
+    [
+      "0x1273a78",
+      4,
+      "button label pointer"
+    ],
+    [
+      "0x1273a7c",
+      2,
+      "button label size"
+    ],
+    [
+      "0x1273b08",
+      4,
+      "button label pointer"
+    ],
+    [
+      "0x1273b0c",
+      2,
+      "button label size"
+    ],
+    [
+      "0x4bb5b4",
+      516,
+      "AF label table"
+    ],
+    [
+      "0x128141c",
+      4,
+      "button label pointer"
+    ],
+    [
+      "0x1281420",
+      2,
+      "button label size"
+    ],
+    [
+      "0x1281440",
+      4,
+      "button label pointer"
+    ],
+    [
+      "0x1281444",
+      2,
+      "button label size"
+    ],
+    [
+      "0x1281464",
+      4,
+      "button label pointer"
+    ],
+    [
+      "0x1281468",
+      2,
+      "button label size"
+    ],
+    [
+      "0x1281488",
+      4,
+      "button label pointer"
+    ],
+    [
+      "0x128148c",
+      2,
+      "button label size"
+    ],
+    [
+      "0x12814ac",
+      4,
+      "button label pointer"
+    ],
+    [
+      "0x12814b0",
+      2,
+      "button label size"
+    ],
+    [
+      "0x12814d0",
+      4,
+      "button label pointer"
+    ],
+    [
+      "0x12814d4",
+      2,
+      "button label size"
+    ],
+    [
+      "0x1281560",
+      4,
+      "button label pointer"
+    ],
+    [
+      "0x1281564",
+      2,
+      "button label size"
+    ],
+    [
+      "0x1281584",
+      4,
+      "button label pointer"
+    ],
+    [
+      "0x1281588",
+      2,
+      "button label size"
+    ],
+    [
+      "0x12815a8",
+      4,
+      "button label pointer"
+    ],
+    [
+      "0x12815ac",
+      2,
+      "button label size"
+    ],
+    [
+      "0x1281638",
+      4,
+      "button label pointer"
+    ],
+    [
+      "0x128163c",
+      2,
+      "button label size"
+    ],
+    [
+      "0x4bb7b8",
+      4,
+      "custom text"
+    ],
+    [
+      "0x4bb7bc",
+      6,
+      "custom text"
+    ],
+    [
+      "0x4bb7c4",
+      6,
+      "custom text"
+    ],
+    [
+      "0x4bb7cc",
+      6,
+      "custom text"
+    ],
+    [
+      "0x4bb7d4",
+      20,
+      "custom text"
+    ],
+    [
+      "0x4bb7e8",
+      8,
+      "custom text"
+    ],
+    [
+      "0x4bb7f0",
+      6,
+      "custom text"
+    ],
+    [
+      "0x4bb7f8",
+      12,
+      "custom text"
+    ],
+    [
+      "0x4bb804",
+      14,
+      "custom text"
+    ],
+    [
+      "0x4bb814",
+      10,
+      "custom text"
+    ],
+    [
+      "0x4bb820",
+      18,
+      "custom text"
+    ],
+    [
+      "0x4bb834",
+      20,
+      "custom text"
+    ],
+    [
+      "0x4bb848",
+      18,
+      "custom text"
+    ],
+    [
+      "0x4bb85c",
+      16,
+      "custom text"
+    ],
+    [
+      "0x4bb86c",
+      28,
+      "custom text"
+    ],
+    [
+      "0x4bb888",
+      16,
+      "custom text"
+    ],
+    [
+      "0x4bb898",
+      14,
+      "custom text"
+    ],
+    [
+      "0x4bb8a8",
+      36,
+      "custom text"
+    ],
+    [
+      "0x4bb8cc",
+      24,
+      "custom text"
+    ],
+    [
+      "0x4bb8e4",
+      24,
+      "custom text"
+    ],
+    [
+      "0x4bb8fc",
+      12,
+      "custom text"
+    ],
+    [
+      "0x4bb908",
+      12,
+      "custom text"
+    ],
+    [
+      "0x4bb914",
+      26,
+      "custom text"
+    ],
+    [
+      "0x4bb930",
+      104,
+      "string lookup"
+    ],
+    [
+      "0x76da83",
+      2,
+      "string limit"
+    ],
+    [
+      "0x76da8e",
+      4,
+      "string lookup"
+    ]
+  ],
+  "spare": 312,
+  "decoder": "0xbade94"
+}

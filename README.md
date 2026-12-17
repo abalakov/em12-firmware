@@ -2,15 +2,13 @@
 
 E-M1 II（机型码 E125，原厂 v3.7.0）固件修改与逆向工作区。固件二进制在 [GitHub Releases](https://github.com/jinl1874/em12-firmware/releases) 下载（本仓库不跟踪打包的 BIN）。
 
-## 1.5.1 Alpha 色轮移植版本（基于 v1.4.8 XPAN8 开发）
+## 1.5.2 色轮移植版（基于 1.4.9 电子快门声音版本开发）
 
-本分支在 1.5.0 Alpha 的色轮和 XPAN 基础上，新增普通录像固定时长限制解除、半按保留侧边参数、录像细红框及实验性鱼眼补偿菜单解锁。已初步实测，暂未发现重大问题。
+新增 1.2× 至 2× 五档数码裁切、裁切快捷键和 AF-ON，集成九种电子快门声，统一简体中文快门菜单名称。本次新增功能已通过实机测试。声音选择位于自定义菜单 C1。
 
-**鱼眼补偿**　已测自动对焦镜头未见明显矫正，手动鱼眼镜头尚未测试，不保证有效。刷写前请阅读已知限制和免责声明。
+[下载 1.5.2](https://github.com/jinl1874/em12-firmware/releases/tag/v1.5.2) · [用法、免责声明与构建](docs/E125_v1.5.2_ColorWheel_README.md) · [补丁清单](patches/E125_v1.5.2_ColorWheel.patch.json)
 
-[下载 1.5.1 Alpha](https://github.com/jinl1874/em12-firmware/releases/tag/v1.5.1-alpha) · [用法、免责声明与构建](docs/E125_v1.5.1-alpha_ColorWheel_README.md) · [补丁清单](patches/E125_v1.5.1-alpha_ColorWheel.patch.json)
-
-## 最新版本：v1.4.8 — XPAN 65:24（Latest · 真机全验）
+## 历史版本 v1.4.8 — XPAN 65:24（真机全验）
 
 | 项目 | 值 |
 |---|---|
